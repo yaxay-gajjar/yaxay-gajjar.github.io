@@ -1,392 +1,459 @@
-export const resumeHref = '/Yaxay-Gajjar-CHRO-Resume.pdf'
+export const portraitSrc = `${import.meta.env.BASE_URL}yaxay-gajjar.png`
+export const resumePdf = `${import.meta.env.BASE_URL}Yaxay-Gajjar-CHRO-Resume.pdf`
 export const resumeName = 'Yaxay-Gajjar-CHRO-Resume.pdf'
 
-export const profile = {
+export const identity = {
   name: 'Yaxay Gajjar',
   legalName: 'Yaxay B. Gajjar',
+  mark: 'YG',
+  title: 'Group CHRO',
   location: 'Surat, Gujarat, India',
   region: 'Gujarat & Maharashtra',
-  role: 'Group CHRO · AtomSource Industries',
-  eyebrow: 'GROUP CHRO · ATOMSOURCE INDUSTRIES',
-  headline: ['Building HR', 'systems that scale', 'multi-company groups.'] as const,
-  intro:
-    '14+ years leading HR operations, statutory compliance, and hiring across manufacturing, energy, and multi-company groups in Gujarat and Maharashtra. Founder of PeopleAxis Advisory.',
-}
-
-export const contacts = {
-  chroEmail: 'yaxay.chro@atomsource.com',
-  advisoryEmail: 'peopleaxisadvisory@gmail.com',
-  chroPhone: '+91 97264 71713',
-  advisoryPhone: '+91 97141 71713',
-  chroPhoneHref: 'tel:+919726471713',
-  advisoryPhoneHref: 'tel:+919714171713',
-  whatsapp: 'https://wa.me/919714171713',
+  experience: '14+ years',
   linkedin: 'https://www.linkedin.com/in/yaxay-b-gajjar-7442921a6/',
   peopleAxisLinkedin: 'https://www.linkedin.com/company/peopleaxis-advisory/',
-}
+  phones: [
+    { display: '+91 97264 71713', tel: '+919726471713', wa: 'https://wa.me/919726471713' },
+    { display: '+91 97141 71713', tel: '+919714171713', wa: 'https://wa.me/919714171713' },
+  ],
+  emails: {
+    chro: 'yaxay.chro@atomsource.com',
+    advisory: 'peopleaxisadvisory@gmail.com',
+  },
+} as const
 
-export const heroStats = [
-  { value: '14+', label: 'Years' },
-  { value: '5', label: 'Verticals' },
-  { value: 'Zero', label: 'Audit Misses' },
-]
+export const hiringNote =
+  'At Elysium.India, from December 2019 to March 2025, time-to-hire was cut by 30% by building structured hiring workflows, clear role benchmarks, and steady talent pipelines.'
 
-export const metrics = [
-  { target: 14, suffix: '+', label: 'Years in HR Leadership' },
-  { target: 5, suffix: '', label: 'AtomSource Group Verticals', note: 'ASI · ASM · ASB · ASAM · ASCE' },
-  { target: 30, suffix: '%', label: 'Faster Hiring at Elysium.India', note: 'Dec 2019 – Mar 2025' },
-  { target: 0, suffix: '', label: 'Non-Compliance Findings', note: 'PF, ESIC & Labour Law Audits' },
-  { target: 2019, suffix: '', label: 'PeopleAxis Advisory Founded' },
-]
+export const nav = [
+  { href: '/', label: 'Home', number: '01' },
+  { href: '/about', label: 'About', number: '02' },
+  { href: '/portfolio', label: 'Portfolio', number: '03' },
+  { href: '/journey', label: 'Journey', number: '04' },
+  { href: '/contact', label: 'Contact', number: '05' },
+] as const
+
+export const stats = [
+  { value: '14', suffix: '+', label: 'Years in HR leadership', note: 'Manufacturing, retail, and technology.' },
+  { value: '5', suffix: '', label: 'AtomSource verticals', note: 'ASI, ASM, ASB, ASAM, and ASCE.' },
+  { value: '30', suffix: '%', label: 'Faster hiring', note: 'Elysium.India, December 2019 to March 2025.' },
+  { value: 'Zero', suffix: '', label: 'Non-compliance findings', note: 'PF, ESIC, and labour-law audits closed.' },
+] as const
 
 export const organisations = [
-  'AtomSource Industries (ASI)',
-  'AtomSource Motion (ASM)',
-  'AtomSource Biotech (ASB)',
-  'AtomSource Advanced Materials (ASAM)',
-  'AtomSource Cell Energy (ASCE)',
-  'PeopleAxis Advisory',
+  'AtomSource Industries',
   'Heaven Green Energy Ltd.',
-  'Qbits Energy',
   'Aerowalk International',
   'Elysium.India',
   'SARINE',
   'Tech Mahindra',
-]
+] as const
+
+export const verticals = [
+  { code: 'ASI', name: 'AtomSource Industries' },
+  { code: 'ASM', name: 'AtomSource Motion' },
+  { code: 'ASB', name: 'AtomSource Biotech' },
+  { code: 'ASAM', name: 'AtomSource Advanced Materials' },
+  { code: 'ASCE', name: 'AtomSource Cell Energy' },
+] as const
 
 export type CaseStudy = {
   id: string
-  index: string
-  tab: string
-  category: string
+  number: string
+  kicker: string
   title: string
+  org: string
   summary: string
   role: string
   year: string
-  tone: 'warm' | 'deep' | 'olive'
-  visual: string
-  pills: string[]
+  tags: string[]
   scope: string
-  built: string[]
+  built: string
   outcome: string
+  stages: { step: string; title: string; detail: string }[]
 }
 
 export const cases: CaseStudy[] = [
   {
     id: 'onboarding',
-    index: '01',
-    tab: 'Project 01',
-    category: 'AtomSource Industries · 2026',
-    title: 'Multi-Vertical Digital Onboarding Architecture',
+    number: '01',
+    kicker: 'Group HR · Onboarding',
+    title: 'Five-vertical onboarding',
+    org: 'AtomSource Group',
     summary:
-      'Unified onboarding, entity-wise employee coding for ASI, ASM, ASB, ASAM and ASCE, PDF archival, and a single-source master register across five verticals.',
+      'Joining for five AtomSource verticals on one identity, document, and access standard.',
     role: 'Group CHRO',
     year: '2026',
-    tone: 'warm',
-    visual: '/work/onboarding.png',
-    pills: ['ASI', 'ASM', 'ASB', 'ASAM', 'ASCE', 'PDF archive', 'Master register'],
+    tags: ['ASI', 'ASM', 'ASB', 'ASAM', 'ASCE'],
     scope:
-      'Joining across AtomSource Industries, Motion, Biotech, Advanced Materials, and Cell Energy. Each vertical needed the same identity, document, and record standard from the first intake.',
-    built: [
-      'A shared digital onboarding path for all five group companies.',
-      'Employee codes generated by vertical prefix, so ASI, ASM, ASB, ASAM, and ASCE records stay distinct and unique.',
-      'Joining documents written to a PDF archive before a person is marked active.',
-      'One master employee register as the source for identity, mail, and HR records.',
-    ],
+      'Joining for AtomSource Industries (ASI), AtomSource Motion (ASM), AtomSource Biotech (ASB), AtomSource Advanced Materials (ASAM), and AtomSource Cell Energy (ASCE).',
+    built:
+      'A public intake form, employee-code generation in the form Prefix/Initials/0001, a PDF vault for the joining file, and a master record synchronised between Google Workspace and Microsoft 365.',
     outcome:
-      'Joiners across the five verticals enter one intake, receive a unique employee code, and land in a complete joining file on a single master register.',
-  },
-  {
-    id: 'keka',
-    index: '02',
-    tab: 'Project 02',
-    category: 'AtomSource Group · 2026',
-    title: 'Group HRMS & Multi-Entity Keka Rollout',
-    summary:
-      'Legal-entity hierarchy, compensation structure, work locations, and master employee data governance across the five AtomSource group companies.',
-    role: 'Group CHRO',
-    year: '2026',
-    tone: 'deep',
-    visual: '/work/keka.png',
-    pills: ['Legal entities', 'Compensation', 'Work locations', 'Master data', 'Keka HRMS'],
-    scope:
-      'Group HRIS for AtomSource Industries, Motion, Biotech, Advanced Materials, and Cell Energy. Each company needed its own legal identity, pay structure, and work location, held on one employee master.',
-    built: [
-      'A legal-entity hierarchy covering the five AtomSource group companies.',
-      'Compensation structure mapped to the employing entity.',
-      'Work locations recorded for Gujarat and Maharashtra operations.',
-      'Master employee data governed in Keka so identity, pay, and location stay on one record.',
+      'Each vertical now joins people against the same identity, document, and access standard, instead of keeping a separate joining file.',
+    stages: [
+      {
+        step: '01',
+        title: 'Public intake',
+        detail:
+          'Joiners enter through one intake path covering AtomSource Industries, Motion, Biotech, Advanced Materials, and Cell Energy.',
+      },
+      {
+        step: '02',
+        title: 'Employee code',
+        detail:
+          'The joiner record is checked and an employee code is generated in the form Prefix/Initials/0001, unique to the vertical and the person.',
+      },
+      {
+        step: '03',
+        title: 'PDF document vault',
+        detail:
+          'Joining documents are stored as PDFs in a per-employee vault, so the file is complete before the person is marked active.',
+      },
+      {
+        step: '04',
+        title: 'Master record sync',
+        detail:
+          'The master employee record is synchronised between Google Workspace and Microsoft 365 so identity, mail, and HR master data stay aligned.',
+      },
     ],
-    outcome:
-      'The five group companies now sit on one HRMS, with legal entity, compensation, work location, and master employee data held together.',
-  },
-  {
-    id: 'compliance',
-    index: '03',
-    tab: 'Project 03',
-    category: 'Manufacturing & Energy Groups · 2018–Present',
-    title: 'Zero-Gap Statutory Compliance & Audit System',
-    summary:
-      'PF, ESIC, and labour-law audit readiness, statutory registers, and payroll controls, with audits closed with zero non-compliance findings.',
-    role: 'HR leadership',
-    year: '2018–Present',
-    tone: 'olive',
-    visual: '/work/compliance.png',
-    pills: ['PF', 'ESIC', 'Labour law', 'Registers', 'Payroll controls'],
-    scope:
-      'Statutory control for manufacturing and energy operations: PF, ESIC, labour-law files, payroll inputs, and the registers an inspector asks to see.',
-    built: [
-      'PF, ESIC, and labour-law control points mapped into day-to-day HR work.',
-      'Payroll aligned to attendance and the employee master, so month-end is a close rather than a reconstruction.',
-      'Documentation kept in a form that can be produced at audit, including state handbooks for Gujarat and Maharashtra where operations require them.',
-    ],
-    outcome: 'PF, ESIC, and labour-law audits have been closed with zero non-compliance findings.',
-  },
-  {
-    id: 'hiring',
-    index: '04',
-    tab: 'Project 04',
-    category: 'Elysium.India · 2019–2025',
-    title: 'Building HR from Scratch & 30% Faster Hiring',
-    summary:
-      'The HR function was built from zero: role benchmarks, structured hiring workflows, and talent pipelines that cut time-to-hire by 30%.',
-    role: 'Head of HR',
-    year: '2019–2025',
-    tone: 'warm',
-    visual: '/work/hiring.png',
-    pills: ['Role benchmarks', 'Hiring workflows', 'Talent pipelines', '30% faster'],
-    scope:
-      'Elysium.India, a digital printing and sublimation paper manufacturer in Surat. From December 2019 to March 2025 the HR function had to be set up and then run as the company expanded.',
-    built: [
-      'HR policies, SOPs, and an HRIS platform for a function that did not previously exist.',
-      'Structured hiring workflows, clear role benchmarks, and steady talent pipelines.',
-      'Workforce planning, manpower budgeting, and organisation structure as the company grew.',
-      'Factory HR operations covering contract labour, safety compliance, and employee relations.',
-    ],
-    outcome:
-      'Time-to-hire was cut by 30% through structured hiring workflows, role benchmarks, and talent pipelines.',
-  },
-  {
-    id: 'advisory',
-    index: '05',
-    tab: 'Project 05',
-    category: 'PeopleAxis Advisory · 2019–Present',
-    title: 'PeopleAxis Advisory — HR Systems for SMEs',
-    summary:
-      'Independent HR advisory helping manufacturing units and multi-entity SMEs in Gujarat and Maharashtra build policies, appraisals, and compliance systems.',
-    role: 'Founder',
-    year: '2019–Present',
-    tone: 'deep',
-    visual: '/work/advisory.png',
-    pills: ['Policies', 'Appraisals', 'Compliance', 'Gujarat', 'Maharashtra'],
-    scope:
-      'PeopleAxis Advisory, founded in August 2019, works with manufacturing units, multi-entity groups, and growing SMEs that need written people systems they can keep running.',
-    built: [
-      'Employee handbooks and policies written for plant and office teams.',
-      'Appraisal frameworks with KRAs and KPIs a manager can actually use.',
-      'PF, ESIC, and labour-law files prepared so a unit can produce them at inspection.',
-      'HRIS and master-data setups that keep employee records in one place.',
-    ],
-    outcome:
-      'Manufacturing units and SMEs leave with written policies, appraisal frames, and statutory files they can run after the engagement.',
-  },
-  {
-    id: 'aerowalk',
-    index: '06',
-    tab: 'Project 06',
-    category: 'Aerowalk International · 2025–2026',
-    title: 'Plant & Corporate HR Operations Scale-Up',
-    summary:
-      'Workforce planning, plant-and-office HR operations, attendance discipline, and leadership alignment during growth.',
-    role: 'HR leadership',
-    year: '2025–2026',
-    tone: 'olive',
-    visual: '/work/aerowalk.png',
-    pills: ['Workforce planning', 'Plant HR', 'Attendance', 'Leadership'],
-    scope:
-      'Aerowalk International India, a footwear manufacturer in Surat. HR leadership covered statutory practice, HRIS, workforce planning, and day-to-day operations across plant and office teams.',
-    built: [
-      'Workforce planning aligned to plant and office needs as the company grew.',
-      'Attendance discipline tied to the employee record.',
-      'HR operations covering hiring, statutory practice, and employee queries.',
-      'Leadership alignment on people decisions across factory and corporate teams.',
-    ],
-    outcome:
-      'Plant and office HR ran on one operating rhythm: planned headcount, recorded attendance, and managers working from the same people decisions.',
   },
   {
     id: 'payroll',
-    index: '07',
-    tab: 'Project 07',
-    category: 'Heaven Green Energy & Qbits Energy · Surat',
-    title: 'Employee Master Data & Payroll Portal Governance',
+    number: '02',
+    kicker: 'Payroll · ERP governance',
+    title: 'Payroll and Odoo ERP',
+    org: 'Heaven Green Energy Ltd and Qbits Energy',
     summary:
-      'Centralised employee master data, payroll reconciliation controls, and HR policy governance across HGEL and Qbits Energy.',
-    role: 'HR Manager',
-    year: 'Surat',
-    tone: 'warm',
-    visual: '/work/payroll.png',
-    pills: ['Master sheet', 'Attendance', 'Salary register', 'HR Portal', 'Odoo ERP'],
-    scope:
-      'Monthly payroll for Heaven Green Energy Ltd and Qbits Energy in Surat, run through Odoo ERP and the HR Portal.',
-    built: [
-      'Attendance reconciled against the Master Employee Sheet before the salary register is closed.',
-      'The monthly salary register closed on one employee master.',
-      'Odoo ERP holding the payroll close.',
-      'The HR Portal carrying the same employee record used for policy and operations.',
-    ],
+      'Monthly payroll closed on one employee record, after attendance is reconciled against the master sheet.',
+    role: 'HR operations',
+    year: 'Practice',
+    tags: ['Heaven Green Energy Ltd', 'Qbits Energy', 'Odoo ERP'],
+    scope: 'Monthly payroll for Heaven Green Energy Ltd and Qbits Energy, run through Odoo ERP.',
+    built:
+      'Attendance is reconciled against the Master Employee Sheet before the salary register is closed. Odoo ERP holds the payroll close, and the HR Portal carries the same employee record.',
     outcome:
-      'Attendance, the salary register, the master sheet, and the HR Portal sit on one employee record for the monthly close.',
+      'Attendance, the salary register, the master sheet, and the HR Portal now sit on one employee record for the monthly close.',
+    stages: [
+      {
+        step: '01',
+        title: 'Attendance capture',
+        detail:
+          'Attendance is captured against the Master Employee Sheet so every payable day is tied to a live employee record.',
+      },
+      {
+        step: '02',
+        title: 'Attendance reconciliation',
+        detail:
+          'Attendance is reconciled before the salary register is closed, so missing punches, leave, and master-data gaps are resolved in the same cycle.',
+      },
+      {
+        step: '03',
+        title: 'Monthly salary register',
+        detail:
+          'The monthly salary register is closed as one register, against one employee master, with a documented payroll outcome.',
+      },
+      {
+        step: '04',
+        title: 'Odoo and HR Portal',
+        detail:
+          'Odoo ERP holds payroll governance, while the HR Portal and Master Employee Sheet keep the same employee record available to HR operations.',
+      },
+    ],
   },
   {
-    id: 'enterprise',
-    index: '08',
-    tab: 'Project 08',
-    category: 'SARINE & Tech Mahindra · 2013–2019',
-    title: 'Enterprise & Precision-Tech HR Operations',
+    id: 'screening',
+    number: '03',
+    kicker: 'Hiring · Screening',
+    title: 'WhatsApp candidate screening',
+    org: 'Talent acquisition',
     summary:
-      'HR operations, onboarding, employee relations, attendance and payroll coordination, and statutory compliance across technology and engineering teams.',
-    role: 'HR operations',
-    year: '2013–2019',
-    tone: 'deep',
-    visual: '/work/enterprise.png',
-    pills: ['Onboarding', 'Employee relations', 'Attendance', 'Payroll', 'PF / ESIC'],
-    scope:
-      'Tech Mahindra from November 2013 to December 2017, then SARINE from January 2018 to November 2019. The work covered HR operations for technology and precision-engineering teams.',
-    built: [
-      'Onboarding and employee records kept in order for new joiners.',
-      'Day-to-day employee relations and first-line queries from staff and managers.',
-      'Attendance and payroll inputs coordinated with operations.',
-      'Statutory compliance support, including PF and ESIC records. At SARINE this also covered job analysis, competency mapping, training needs, and performance monitoring.',
-    ],
+      'CVs that arrive on WhatsApp enter one screening path and stay visible in the hiring pipeline.',
+    role: 'Talent acquisition',
+    year: 'Practice',
+    tags: ['WhatsApp intake', 'Structured screening', 'Hiring pipeline'],
+    scope: 'First-pass screening of candidate CVs that arrive on WhatsApp.',
+    built:
+      'CV intake from WhatsApp, screening against set criteria, routing to the HR owner for that role, and a pipeline record that stays visible after the first review.',
     outcome:
-      'Joiners, attendance, payroll inputs, employee relations, and statutory records were handled as regular HR operations rather than ad-hoc follow-up.',
+      'Applications no longer remain in individual chats. Each CV is screened the same way and can be found later in the hiring pipeline.',
+    stages: [
+      {
+        step: '01',
+        title: 'CV intake',
+        detail:
+          'Candidate CVs arriving on WhatsApp are taken into the screening flow, rather than remaining in individual chats.',
+      },
+      {
+        step: '02',
+        title: 'Structured screening',
+        detail:
+          'Each CV is screened against set criteria so the first pass is consistent across roles and recruiters.',
+      },
+      {
+        step: '03',
+        title: 'Candidate routing',
+        detail:
+          'Screened candidates are routed to the relevant role and HR owner, with the screening outcome attached to the record.',
+      },
+      {
+        step: '04',
+        title: 'Hiring pipeline',
+        detail:
+          'Every candidate remains visible in the HR pipeline, from intake through screening and the next hiring action.',
+      },
+    ],
+  },
+  {
+    id: 'statutory',
+    number: '04',
+    kicker: 'Compliance · Policy',
+    title: 'Multi-state statutory work',
+    org: 'Gujarat and Maharashtra',
+    summary:
+      'State handbooks, PF and ESIC controls, and written role accountability for plants that can be inspected.',
+    role: 'HR governance',
+    year: 'Practice',
+    tags: ['Handbooks', 'PF / ESIC', 'KRA / KPI', 'PeopleAxis Advisory'],
+    scope:
+      'Statutory and policy work for operations in Gujarat and Maharashtra, including PeopleAxis advisory assignments.',
+    built:
+      'State handbooks, PF, ESIC, and labour-law control points, KRA and KPI frameworks, and the same documentation standard for PeopleAxis advisory work.',
+    outcome:
+      'A plant or an inspecting officer can be shown the handbook, the statutory controls, and the role accountability for that site. PF, ESIC, and labour-law audits have been closed with zero non-compliance findings.',
+    stages: [
+      {
+        step: '01',
+        title: 'State handbooks',
+        detail:
+          'HR handbooks are written for Gujarat and Maharashtra so workplace rules match the state in which people actually work.',
+      },
+      {
+        step: '02',
+        title: 'PF, ESIC, and labour law',
+        detail:
+          'PF, ESIC, Factory and Labour Act obligations are mapped into operating controls, with documentation that can be produced at inspection.',
+      },
+      {
+        step: '03',
+        title: 'KRA and KPI frameworks',
+        detail:
+          'KRAs, KPIs, and policy frameworks define role accountability so performance management is written down rather than implied.',
+      },
+      {
+        step: '04',
+        title: 'Advisory documentation',
+        detail:
+          'PeopleAxis advisory work carries the same policy, compliance, and documentation standard into manufacturing units and growing organisations.',
+      },
+    ],
   },
 ]
 
-export const advisory = {
-  eyebrow: 'PEOPLEAXIS ADVISORY & LEADERSHIP',
-  heading: 'Practical HR structure for growing organisations.',
-  intro:
-    'PeopleAxis Advisory is an independent HR advisory founded in August 2019. The practice works with manufacturing units, multi-entity groups, and growing SMEs across Gujarat and Maharashtra that need written people systems, clean statutory files, and hiring that can be run without informal shortcuts.',
-  services: [
-    {
-      number: '01 / HR AUDITS & COMPLIANCE',
-      title: 'Statutory files that stand up to inspection.',
-      text: 'PF, ESIC, and labour-law gap reviews, audit preparation, and register systems a unit can keep current after the engagement.',
-      href: 'mailto:peopleaxisadvisory@gmail.com',
-      label: 'Discuss a compliance review',
-    },
-    {
-      number: '02 / POLICY & ORG DESIGN',
-      title: 'Handbooks and roles written for real teams.',
-      text: 'Employee handbooks, role clarity, appraisal frameworks, and hiring workflows built for plant and office teams, not for a shelf.',
-      href: 'mailto:peopleaxisadvisory@gmail.com',
-      label: 'Discuss policy and structure',
-    },
-    {
-      number: '03 / HRIS & AUTOMATION',
-      title: 'Employee data that stays in one place.',
-      text: 'Digitised onboarding, attendance and payroll alignment, and master employee data systems that cut manual errors.',
-      href: 'mailto:peopleaxisadvisory@gmail.com',
-      label: 'Discuss HR systems',
-    },
+export const leadership = [
+  {
+    number: '01',
+    label: 'Group HR',
+    title: 'Make the monthly people work one system.',
+    text: 'Joining, records, attendance, payroll inputs, and exit need the same employee identity across every vertical. The work is to write that standard and keep it running.',
+    href: '/portfolio/onboarding',
+    link: 'Onboarding case study',
+  },
+  {
+    number: '02',
+    label: 'Compliance',
+    title: 'Keep the statutory file ready to produce.',
+    text: 'PF, ESIC, Factory and Labour Act records have to stand up when a plant is inspected. Handbooks and control points are written for the state in which people actually work.',
+    href: '/portfolio/statutory',
+    link: 'Statutory case study',
+  },
+  {
+    number: '03',
+    label: 'Advisory',
+    title: 'Hand over systems a plant can run.',
+    text: 'PeopleAxis Advisory works with manufacturing units and growing organisations that need written policies, hiring discipline, and a record they can produce later.',
+    href: '/about',
+    link: 'PeopleAxis practice',
+  },
+] as const
+
+export const about = {
+  summary:
+    'Human resources leader with more than fourteen years in manufacturing, real estate, retail, and technology. The work covers the full employee cycle: joining, records, payroll inputs, employee relations, and exit.',
+  specialism:
+    'The practice covers HR strategy, workforce planning, hiring, employee relations, performance management, HR operations, statutory compliance, policies, HRIS, and employee engagement.',
+  highlights: [
+    hiringNote,
+    'PF, ESIC, and labour-law audits have been closed with zero non-compliance findings.',
+    'HR functions have been set up and run so that a plant or a group can produce the right record when it is asked for.',
   ],
 }
 
-export const currentRoles = [
+export const principles = [
+  {
+    title: 'Write the record before the process grows.',
+    text: 'A plant can run informal HR only while the headcount is small. Once units multiply, joining, identity, and statutory files need one written standard.',
+  },
+  {
+    title: 'Close the month on one employee master.',
+    text: 'Attendance, leave, and the salary register have to meet the same employee record. Month-end should be a close, not a reconstruction.',
+  },
+  {
+    title: 'Keep hiring visible after the first review.',
+    text: 'A CV that arrives on WhatsApp still needs a screening outcome, an owner, and a place in the pipeline.',
+  },
+  {
+    title: 'Make accountability inspectable.',
+    text: 'KRAs, KPIs, and handbooks exist so a manager and an inspecting officer can both see who owns the work.',
+  },
+] as const
+
+export type TimelineItem = {
+  period: string
+  role: string
+  org: string
+  location: string
+  points: string[]
+}
+
+export const career: TimelineItem[] = [
   {
     period: 'Oct 2026 – Present',
-    role: 'Group CHRO',
+    role: 'Group Chief Human Resources Officer (CHRO)',
     org: 'AtomSource Industries',
-    detail: 'Gujarat & Maharashtra · 5 verticals: ASI, ASM, ASB, ASAM, ASCE',
+    location: 'Surat, Gujarat · On-site',
     points: [
-      'Group-wide HR strategy, workforce planning, and organisation design across five verticals.',
-      'Policies, SOPs, and statutory compliance covering PF, ESIC, Factory and Labour Acts.',
-      'Leadership hiring, onboarding, capability building, KRA/KPI design, HRIS, and HR MIS.',
+      'Leads group-wide HR strategy, workforce planning, and organisation design for multi-unit operations.',
+      'Sets policies, SOPs, and statutory compliance covering PF, ESIC, Factory and Labour Acts.',
+      'Handles leadership hiring, onboarding, and capability building across corporate and plant teams.',
+      'Writes KRA and KPI frameworks so accountability and retention are clear.',
+      'Oversees HRIS, HR MIS reporting, and manpower budgeting.',
+      'Works with promoters and senior leadership on industrial relations and grievance redressal.',
     ],
   },
   {
     period: 'Aug 2019 – Present',
     role: 'Founder',
     org: 'PeopleAxis Advisory',
-    detail: 'Independent HR Advisory',
+    location: 'Surat, Gujarat · Independent advisory practice',
     points: [
-      'Independent HR advisory for manufacturing units, multi-entity groups, and growing organisations.',
-      'HR strategy, operations, hiring, statutory compliance, employee relations, policies, HR audit, HRIS, and organisation structure.',
+      'Independent HR advisory for manufacturing units and growing organisations that need written, compliant people systems.',
+      'Covers HR strategy, operations, hiring, statutory compliance, employee relations, performance, policies, HR audit, HRIS, organisation structure, and HR MIS.',
+      'Organisations served include Heaven Green Energy Ltd., Aerowalk International India Private Limited, Elysium.India, SARINE, and Tech Mahindra.',
     ],
   },
-]
-
-export const priorRoles = [
   {
     period: 'Apr 2026 – Sep 2026',
     role: 'Head of Human Resources',
-    org: 'Aerowalk International India Pvt Ltd',
-    detail: 'People strategy, workforce planning, talent acquisition, HRIS, and compliance.',
+    org: 'Aerowalk International India Private Limited',
+    location: 'Surat, Gujarat · On-site',
+    points: [
+      'Led people work aligned with business needs, including workforce planning, hiring, organisation design, performance, engagement, and HR operations.',
+      'Put HRIS and governance in place, with attention to compliance.',
+    ],
   },
   {
     period: 'Apr 2025 – Mar 2026',
-    role: 'HR Manager',
-    org: 'Aerowalk International India Pvt Ltd',
-    detail: 'HR leadership covering statutory practice and HR operations. Brands include Aeroblu, Puntoblu, Lilblu, and Aeros.',
-  },
-  {
-    period: 'Surat, Gujarat',
-    role: 'HR Manager',
-    org: 'Heaven Green Energy Ltd (HGEL) & Qbits Energy',
-    detail: 'Payroll governance, attendance reconciliation, and employee-master control.',
+    role: 'Human Resources Manager',
+    org: 'Aerowalk International India Private Limited',
+    location: 'Surat, Gujarat · On-site',
+    points: [
+      'HR leadership for a footwear manufacturing company (brands: Aeroblu, Puntoblu, Lilblu, Aeros), covering statutory practice and HR systems.',
+    ],
   },
   {
     period: 'Dec 2019 – Mar 2025',
-    role: 'Head of HR',
+    role: 'Head of Human Resources',
     org: 'Elysium.India',
-    detail: 'Built the HR function from the ground up. Cut time-to-hire by 30% through structured hiring workflows, role benchmarks, and talent pipelines.',
+    location: 'Surat, Gujarat · On-site',
+    points: [
+      'Set up the HR function for a digital printing and sublimation paper manufacturing company.',
+      'Wrote HR policies and SOPs, and put an HRIS platform in place.',
+      hiringNote,
+      'Handled workforce planning, manpower budgeting, and organisation structure as the company expanded.',
+      'Ran factory HR operations, including contract labour, safety compliance, and employee relations.',
+    ],
   },
   {
     period: 'Jan 2018 – Nov 2019',
-    role: 'AGM HR',
+    role: 'Assistant General Manager Human Resources',
     org: 'SARINE',
-    detail: 'Job analysis, competency mapping, training needs, performance monitoring, and employee relations.',
+    location: 'Surat, Gujarat · On-site',
+    points: [
+      'Designed HR systems, including job analysis, competency mapping, and organisation development.',
+      'Conducted training needs analysis, ran learning programmes, and put performance monitoring and employee relations in place.',
+      'Acted as mediator between employees and management.',
+    ],
   },
   {
     period: 'Nov 2013 – Dec 2017',
-    role: 'Assistant Manager HR',
+    role: 'Assistant Manager Human Resources',
     org: 'Tech Mahindra',
-    detail: 'HR operations, onboarding, employee relations, attendance and payroll coordination, and statutory compliance.',
+    location: 'India',
+    points: [
+      'Supported onboarding for new joiners and kept employee records in order.',
+      'Handled day-to-day employee relations and first-line queries from staff and managers.',
+      'Coordinated attendance and payroll inputs with the operations team.',
+      'Supported statutory compliance work, including PF and ESIC records.',
+    ],
   },
   {
     period: 'Nov 2012 – Oct 2013',
-    role: 'Customer Care Executive',
+    role: 'Customer Care Executive [Technical]',
     org: 'Tech Mahindra',
-    detail: 'Technical customer care, including support, escalation handling, and service quality.',
+    location: 'Ahmedabad · On-site',
+    points: ['Full-time technical customer care role preceding the HR appointment.'],
   },
 ]
 
 export const education = [
-  { credential: 'M.E. in Information Security', school: 'IIT Roorkee' },
-  { credential: 'B.Tech in Computer Engineering', school: 'Rajasthan Technical University' },
-  { credential: 'Diploma in Computer Engineering', school: 'Haryana' },
+  { school: 'IIT Roorkee', credential: 'M.E. in Information Security' },
+  { school: 'Rajasthan Technical University', credential: 'B.Tech in Computer Engineering' },
+  { school: 'Haryana', credential: 'Diploma in Computer Engineering' },
 ]
 
-export const navLinks = [
-  { id: 'home', number: '01', label: 'Home', href: '#home' },
-  { id: 'impact', number: '02', label: 'Impact', href: '#impact' },
-  { id: 'work', number: '03', label: 'Work', href: '#signature-work' },
-  { id: 'advisory', number: '04', label: 'Advisory', href: '#advisory' },
-  { id: 'journey', number: '05', label: 'Journey', href: '#journey' },
-  { id: 'contact', number: '06', label: 'Contact', href: '#contact' },
-  { id: 'resume', number: '07', label: 'Resume PDF', href: resumeHref, external: true },
-  { id: 'linkedin', number: '08', label: 'LinkedIn', href: contacts.linkedin, external: true },
-] as const
-
-export const sectionIds = ['home', 'impact', 'signature-work', 'advisory', 'journey', 'contact'] as const
-
-export const sectionLabels: Record<(typeof sectionIds)[number], string> = {
-  home: 'Home',
-  impact: 'Impact',
-  'signature-work': 'Work',
-  advisory: 'Advisory',
-  journey: 'Journey',
-  contact: 'Contact',
+export const advisory = {
+  overview:
+    'PeopleAxis Advisory is Yaxay Gajjar’s independent HR practice, founded in August 2019. It works with manufacturing units, multi-entity business groups, and growing SMEs in Gujarat and Maharashtra.',
+  organisationsServed: [
+    'Heaven Green Energy Ltd.',
+    'Aerowalk International India Private Limited',
+    'Elysium.India',
+    'SARINE',
+    'Tech Mahindra',
+  ],
+  services: [
+    'HR Audits & Gap Reviews',
+    'Statutory Compliance (PF, ESIC, Labour Law)',
+    'Policy Architecture & Employee Handbooks',
+    'HRIS & Onboarding Systems',
+    'Organisation Design & Hiring Process Setup',
+  ],
+  serves: [
+    'Manufacturing units',
+    'Multi-entity business groups',
+    'Growing SMEs across Gujarat & Maharashtra',
+  ],
+  engagements: [
+    {
+      title: 'Diagnostic Audit',
+      text: 'A review of records, payroll inputs, statutory files, and hiring practice, with a written list of gaps.',
+    },
+    {
+      title: 'Fixed-Scope Setup',
+      text: 'A defined piece of work, such as a handbook, an onboarding file, or a hiring process, handed over ready to run.',
+    },
+    {
+      title: 'Ongoing Advisory Retainer',
+      text: 'Regular support on compliance, documentation, and people operations after the first setup is in place.',
+    },
+  ],
 }
+
+export const journeyMarks = [
+  { year: '2012', label: 'Customer care, Tech Mahindra' },
+  { year: '2013', label: 'HR appointment, Tech Mahindra' },
+  { year: '2018', label: 'AGM HR, SARINE' },
+  { year: '2019', label: 'PeopleAxis founded' },
+  { year: '2026', label: 'Group CHRO, AtomSource' },
+] as const
