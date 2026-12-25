@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   advisory,
+  boardroomMandates,
   capabilities,
   cases,
   contacts,
@@ -9,13 +10,16 @@ import {
   navLinks,
   organisations,
   overview,
+  perspectives,
   profile,
   resumeHref,
   resumeName,
   sectionIds,
   sectionLabels,
+  whatsappHref,
   type CaseStudy,
 } from './data'
+import { QuickInquiry } from './inquiry'
 import { JourneySection } from './journey'
 import { WorkShowcase } from './visuals'
 
@@ -218,6 +222,16 @@ function CaseModal({
             <p>{item.outcome}</p>
           </section>
         </div>
+        <a
+          className="stack-discuss"
+          href={whatsappHref(
+            `Hello Yaxay, I reviewed "${item.title}" on your portfolio and would like to discuss setting up something similar.`,
+          )}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Setting up something similar? Let&apos;s discuss →
+        </a>
         <div className="case-modal-nav">
           <button type="button" className="btn btn-line" onClick={onPrev}>
             Previous
@@ -419,6 +433,9 @@ export default function App() {
           <span>Menu</span>
         </button>
         <span className="rail-section">{sectionLabels[activeSection]}</span>
+        <a className="rail-connect" href="#contact">
+          Connect
+        </a>
       </nav>
 
       <header className="mobile-bar">
@@ -470,8 +487,10 @@ export default function App() {
                 Group CHRO at AtomSource Industries and founder of PeopleAxis Advisory. Direct contact for group HR
                 or advisory work.
               </p>
-              <a href={`mailto:${contacts.chroEmail}`}>{contacts.chroEmail}</a>
-              <a href={contacts.chroPhoneHref}>{contacts.chroPhone}</a>
+              <a href={`mailto:${contacts.advisoryEmail}`}>{contacts.advisoryEmail}</a>
+              <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
+                WhatsApp {contacts.advisoryPhone}
+              </a>
             </div>
             <div className="menu-links">
               {navLinks.map((link) => (
@@ -537,6 +556,17 @@ export default function App() {
                   <ArrowIcon />
                 </a>
               </div>
+              <p className="hero-connect">
+                <a href={contacts.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
+                  WhatsApp
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href={`mailto:${contacts.advisoryEmail}`}>Email</a>
+              </p>
             </div>
             <div className="portrait-stage" ref={portraitRef}>
               <div className="portrait-backlight" aria-hidden="true" />
@@ -653,6 +683,27 @@ export default function App() {
           </div>
         </section>
 
+        <section className="section" id="mandate">
+          <div className="shell">
+            <header className="section-head" data-reveal>
+              <p className="eyebrow">
+                <i />
+                BOARDROOM MANDATE
+              </p>
+              <h2>The work Yaxay leads with CEOs and promoters.</h2>
+            </header>
+            <div className="mandate-grid">
+              {boardroomMandates.map((item) => (
+                <article key={item.number} data-reveal data-light>
+                  <span>{item.number}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section work-section" id="signature-work">
           <div className="shell">
             <header className="section-head" data-reveal>
@@ -687,6 +738,16 @@ export default function App() {
                         View Case Study
                         <ArrowIcon />
                       </button>
+                      <a
+                        className="stack-discuss"
+                        href={whatsappHref(
+                          `Hello Yaxay, I reviewed "${item.title}" on your portfolio and would like to discuss setting up something similar.`,
+                        )}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Setting up something similar? Let&apos;s discuss →
+                      </a>
                     </div>
                     <div className="stack-art">
                       <WorkShowcase item={item} onOpen={() => setOpenCase(item.id)} />
@@ -732,14 +793,56 @@ export default function App() {
                 </article>
               ))}
             </div>
-            <p className="advisory-cta" data-reveal>
-              Advisory enquiries:{' '}
-              <a href={`mailto:${contacts.advisoryEmail}`}>{contacts.advisoryEmail}</a>
-              {' · '}
+            <div className="executive-contact-bar" data-reveal>
+              <div>
+                <p className="eyebrow">
+                  <i />
+                  EXECUTIVE CONTACT
+                </p>
+                <h3>PeopleAxis Advisory</h3>
+              </div>
               <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
                 WhatsApp {contacts.advisoryPhone}
               </a>
-            </p>
+              <a href={`mailto:${contacts.advisoryEmail}`}>{contacts.advisoryEmail}</a>
+              <a href={contacts.peopleAxisLinkedin} target="_blank" rel="noreferrer">
+                PeopleAxis LinkedIn
+              </a>
+            </div>
+            <QuickInquiry />
+          </div>
+        </section>
+
+        <section className="section" id="perspectives">
+          <div className="shell">
+            <header className="section-head split-head" data-reveal>
+              <div>
+                <p className="eyebrow">
+                  <i />
+                  EXECUTIVE PERSPECTIVES
+                </p>
+                <h2>Notes from the operating side of HR.</h2>
+              </div>
+              <p>
+                Grounded views from group HR work in Gujarat and Maharashtra.{' '}
+                <a href={contacts.linkedin} target="_blank" rel="noreferrer">
+                  Follow on LinkedIn
+                </a>
+                , where Yaxay writes for a {contacts.linkedinCommunity} community.
+              </p>
+            </header>
+            <div className="perspective-grid">
+              {perspectives.map((item) => (
+                <article key={item.title} data-reveal data-light>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  <a href={contacts.linkedin} target="_blank" rel="noreferrer">
+                    Read on LinkedIn
+                    <ArrowIcon />
+                  </a>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -753,34 +856,40 @@ export default function App() {
                 <i />
                 CONTACT
               </p>
-              <h2>Direct contact for group HR and advisory work.</h2>
+              <h2>Two tracks: board conversation, and company advisory.</h2>
             </header>
             <div className="contact-grid" data-reveal>
               <article data-light>
                 <p className="eyebrow">
                   <i />
-                  GROUP CHRO OFFICE
+                  EXECUTIVE, BOARD & SPEAKING
                 </p>
-                <h3>AtomSource Industries</h3>
-                <a href={`mailto:${contacts.chroEmail}`}>{contacts.chroEmail}</a>
-                <a href={contacts.chroPhoneHref}>{contacts.chroPhone}</a>
+                <h3>Yaxay Gajjar</h3>
+                <a href={contacts.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn profile
+                </a>
+                <a href={`mailto:${contacts.advisoryEmail}`}>{contacts.advisoryEmail}</a>
+                <p>Surat, Gujarat, India</p>
               </article>
               <article data-light>
                 <p className="eyebrow">
                   <i />
                   PEOPLEAXIS ADVISORY
                 </p>
-                <h3>Independent HR advisory</h3>
+                <h3>Companies & SMEs</h3>
                 <a href={`mailto:${contacts.advisoryEmail}`}>{contacts.advisoryEmail}</a>
-                <a href={contacts.advisoryPhoneHref}>{contacts.advisoryPhone}</a>
                 <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
                   WhatsApp {contacts.advisoryPhone}
                 </a>
+                <a href={contacts.peopleAxisLinkedin} target="_blank" rel="noreferrer">
+                  PeopleAxis LinkedIn
+                </a>
+                <p>Gujarat & Maharashtra</p>
               </article>
             </div>
             <p className="response-note">Typically responds within 1–2 business days.</p>
             <div className="hero-actions">
-              <a className="btn btn-fill" href={`mailto:${contacts.chroEmail}`}>
+              <a className="btn btn-fill" href={`mailto:${contacts.advisoryEmail}`}>
                 Start a Conversation
                 <ArrowIcon />
               </a>
@@ -794,6 +903,27 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
+        <div className="shell footer-tracks">
+          <p>
+            <strong>Executive, Board & Speaking</strong>
+            <a href={contacts.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a href={`mailto:${contacts.advisoryEmail}`}>{contacts.advisoryEmail}</a>
+            <span>Surat, Gujarat, India</span>
+          </p>
+          <p>
+            <strong>PeopleAxis Advisory</strong>
+            <a href={`mailto:${contacts.advisoryEmail}`}>{contacts.advisoryEmail}</a>
+            <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
+              WhatsApp {contacts.advisoryPhone}
+            </a>
+            <a href={contacts.peopleAxisLinkedin} target="_blank" rel="noreferrer">
+              PeopleAxis LinkedIn
+            </a>
+            <span>Gujarat & Maharashtra</span>
+          </p>
+        </div>
         <div className="shell footer-nav">
           <a className="monogram" href="#home" aria-label="Yaxay Gajjar home">
             YG
@@ -803,8 +933,10 @@ export default function App() {
             <a href="#overview">Overview</a>
             <a href="#impact">Impact</a>
             <a href="#capabilities">Pillars</a>
+            <a href="#mandate">Mandate</a>
             <a href="#signature-work">Work</a>
             <a href="#advisory">Advisory</a>
+            <a href="#perspectives">Perspectives</a>
             <a href="#journey">Journey</a>
             <a href="#contact">Contact</a>
           </nav>

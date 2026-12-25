@@ -59,16 +59,95 @@ export const capabilities = [
 ]
 
 export const contacts = {
-  chroEmail: 'yaxay.chro@atomsource.com',
   advisoryEmail: 'peopleaxisadvisory@gmail.com',
-  chroPhone: '+91 97264 71713',
   advisoryPhone: '+91 97141 71713',
-  chroPhoneHref: 'tel:+919726471713',
   advisoryPhoneHref: 'tel:+919714171713',
   whatsapp: 'https://wa.me/919714171713',
   linkedin: 'https://www.linkedin.com/in/yaxay-b-gajjar-7442921a6/',
   peopleAxisLinkedin: 'https://www.linkedin.com/company/peopleaxis-advisory/',
+  linkedinCommunity: '2,179+',
 }
+
+export function whatsappHref(text: string) {
+  return `${contacts.whatsapp}?text=${encodeURIComponent(text)}`
+}
+
+export function mailtoHref(subject: string, body: string) {
+  return `mailto:${contacts.advisoryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+export const boardroomMandates = [
+  {
+    number: '01',
+    title: '0-to-1 Entity & Plant HR Launch',
+    text: 'Setting up greenfield HR operations, statutory registrations, hiring pipelines, and policies for new group companies and locations across Gujarat and Maharashtra, including Surat, Pune, and multi-site rollouts.',
+  },
+  {
+    number: '02',
+    title: 'CXO & Technical Leadership Hiring',
+    text: 'Partnering with promoters and business heads to hire CTOs, functional leaders, and core R&D and engineering teams without slowing execution.',
+  },
+  {
+    number: '03',
+    title: 'Manpower Budgeting & Payroll Governance',
+    text: 'Structuring multi-entity compensation bands, attendance-to-payroll controls, and headcount governance across the five AtomSource group verticals.',
+  },
+  {
+    number: '04',
+    title: 'Statutory Risk Shield',
+    text: 'Zero non-compliance findings across PF, ESIC, and labour-law audits, with inspection-ready registers and governance that hold up every month.',
+  },
+]
+
+export const perspectives = [
+  {
+    title: 'Multi-Entity HR Architecture',
+    text: 'Growing groups break when each company runs its own spreadsheet. One employee-coding system and one master register keep ASI, ASM, ASB, ASAM, and ASCE distinct without splitting the record.',
+  },
+  {
+    title: 'Inspection-Ready Statutory Compliance',
+    text: 'PF, ESIC, full-and-final documentation, and labour registers should not wait for a year-end scramble. The files hold up when they are closed every month.',
+  },
+  {
+    title: 'Scaling Hiring Without Losing Control',
+    text: 'Hiring can move faster without losing role clarity. At Elysium.India, structured workflows, role benchmarks, and talent pipelines cut time-to-hire by 30%.',
+  },
+  {
+    title: 'HR as Business Infrastructure',
+    text: 'Founders do not need a generic HR deck. They need clear policies, clean payroll, and managers who are accountable for the people decisions in front of them.',
+  },
+]
+
+export const inquiryTopics = [
+  {
+    id: 'compliance',
+    label: 'Compliance Audit',
+    subject: 'Compliance audit enquiry',
+    message:
+      'Hello Yaxay, I would like to discuss a PF, ESIC, and labour-law compliance audit for our organisation.',
+  },
+  {
+    id: 'setup',
+    label: '0-to-1 HR Setup',
+    subject: '0-to-1 HR setup enquiry',
+    message:
+      'Hello Yaxay, I would like to discuss setting up HR operations, statutory registrations, hiring, and policies for a new entity or plant.',
+  },
+  {
+    id: 'hrms',
+    label: 'Multi-Entity HRMS',
+    subject: 'Multi-entity HRMS enquiry',
+    message:
+      'Hello Yaxay, I would like to discuss a multi-entity HRMS setup covering legal entities, employee master data, and payroll governance.',
+  },
+  {
+    id: 'advisory',
+    label: 'Executive Advisory',
+    subject: 'Executive advisory enquiry',
+    message:
+      'Hello Yaxay, I would like to discuss executive HR advisory for our leadership team.',
+  },
+] as const
 
 export const heroStats = [
   { value: '14+', label: 'Years' },
@@ -528,12 +607,14 @@ export const navLinks = [
   { id: 'overview', number: '02', label: 'Overview', href: '#overview' },
   { id: 'impact', number: '03', label: 'Impact', href: '#impact' },
   { id: 'capabilities', number: '04', label: 'Pillars', href: '#capabilities' },
-  { id: 'work', number: '05', label: 'Work', href: '#signature-work' },
-  { id: 'advisory', number: '06', label: 'Advisory', href: '#advisory' },
-  { id: 'journey', number: '07', label: 'Journey', href: '#journey' },
-  { id: 'contact', number: '08', label: 'Contact', href: '#contact' },
-  { id: 'resume', number: '09', label: 'Resume PDF', href: resumeHref, external: true },
-  { id: 'linkedin', number: '10', label: 'LinkedIn', href: contacts.linkedin, external: true },
+  { id: 'mandate', number: '05', label: 'Mandate', href: '#mandate' },
+  { id: 'work', number: '06', label: 'Work', href: '#signature-work' },
+  { id: 'advisory', number: '07', label: 'Advisory', href: '#advisory' },
+  { id: 'perspectives', number: '08', label: 'Perspectives', href: '#perspectives' },
+  { id: 'journey', number: '09', label: 'Journey', href: '#journey' },
+  { id: 'contact', number: '10', label: 'Contact', href: '#contact' },
+  { id: 'resume', number: '11', label: 'Resume PDF', href: resumeHref, external: true },
+  { id: 'linkedin', number: '12', label: 'LinkedIn', href: contacts.linkedin, external: true },
 ] as const
 
 export const sectionIds = [
@@ -541,8 +622,10 @@ export const sectionIds = [
   'overview',
   'impact',
   'capabilities',
+  'mandate',
   'signature-work',
   'advisory',
+  'perspectives',
   'journey',
   'contact',
 ] as const
@@ -552,8 +635,10 @@ export const sectionLabels: Record<(typeof sectionIds)[number], string> = {
   overview: 'Overview',
   impact: 'Impact',
   capabilities: 'Pillars',
+  mandate: 'Mandate',
   'signature-work': 'Work',
   advisory: 'Advisory',
+  perspectives: 'Perspectives',
   journey: 'Journey',
   contact: 'Contact',
 }
