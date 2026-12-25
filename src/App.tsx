@@ -2,9 +2,9 @@ import { useEffect } from 'react'
 import { PrintResume } from './components/PrintResume'
 import { AppProviders } from './context/AppProviders'
 import { useHashRoute } from './hooks/useHashRoute'
-import { ChooserPage } from './pages/ChooserPage'
 import { ProofFooter, ProofHeader } from './proof/ProofChrome'
 import { ProofAbout, ProofContact, ProofHome, ProofResume, ProofWork } from './proof/ProofPages'
+import { SiteApp } from './site/SiteApp'
 import { StudioCase, StudioHome } from './studio/StudioApp'
 
 function ProofApp({ page, id }: { page: string; id?: string }) {
@@ -36,14 +36,17 @@ function Shell() {
   useEffect(() => {
     document.documentElement.setAttribute('data-version', location.version)
     const titles = {
-      chooser: 'Yaxay Gajjar — Two portfolio versions',
+      site: 'Yaxay Gajjar — Group CHRO',
       proof: 'Yaxay Gajjar — Proof portfolio',
       studio: 'Yaxay Gajjar — Studio portfolio',
     }
     document.title = titles[location.version]
     const themeColor = document.querySelector('meta[name="theme-color"]')
     if (themeColor) {
-      themeColor.setAttribute('content', location.version === 'studio' ? '#0b0c0d' : '#070f1d')
+      const dark = document.documentElement.getAttribute('data-theme') !== 'light'
+      const color =
+        location.version === 'studio' ? '#0b0c0d' : location.version === 'proof' ? '#070f1d' : dark ? '#141311' : '#f7f4ee'
+      themeColor.setAttribute('content', color)
     }
   }, [location.version])
 
@@ -61,9 +64,7 @@ function Shell() {
           <StudioHome page={location.page} />
         )
       ) : (
-        <main id="main">
-          <ChooserPage />
-        </main>
+        <SiteApp page={location.page} id={location.id} />
       )}
       <PrintResume />
     </>

@@ -34,7 +34,7 @@ export function ProofHeader({ page }: { page: string }) {
         </nav>
         <div className="proof-actions">
           <HashLink to="/" className="proof-btn proof-btn-ghost" style={{ minHeight: 40, padding: '0 12px', fontSize: 13 }}>
-            Versions
+            Home
           </HashLink>
           <button
             type="button"

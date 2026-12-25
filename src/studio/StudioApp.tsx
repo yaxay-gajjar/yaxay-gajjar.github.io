@@ -39,7 +39,7 @@ function StudioHeader({ page }: { page: string }) {
         ))}
       </nav>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <HashLink to="/" className="studio-versions">Versions</HashLink>
+        <HashLink to="/" className="studio-versions">Home</HashLink>
         <button className="studio-resume" type="button" onClick={() => window.print()} style={{ background: 'transparent', cursor: 'pointer' }}>
           Resume <ArrowUpRight size={16} />
         </button>
