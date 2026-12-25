@@ -1275,13 +1275,19 @@ h1, h2, h3, h4 {
   .shell { margin-left: max(108px, calc((100% - 1258px) / 2)); margin-right: auto; }
   .marquee-label { margin-left: max(108px, calc((100% - 1258px) / 2)); margin-right: auto; }
   .hero { align-items: stretch; padding-bottom: 0; }
-  .hero-grid { align-items: end; min-height: calc(100svh - 120px); }
+  .hero-grid {
+    position: relative;
+    align-items: end;
+    min-height: calc(100svh - 120px);
+  }
   .hero-copy { align-self: center; padding-bottom: 72px; }
   .portrait-stage {
-    width: min(152%, 808px);
-    margin-right: -72px;
-    margin-top: 0;
-    transform: translate3d(var(--portrait-x), calc(var(--portrait-y) + 92px), 0);
+    position: absolute;
+    right: -154px;
+    bottom: -218px;
+    width: 920px;
+    margin: 0;
+    transform: translate3d(var(--portrait-x), var(--portrait-y), 0);
   }
 }
 
@@ -1397,7 +1403,7 @@ h1, h2, h3, h4 {
     animation: none !important;
     transition: none !important;
   }
-  .portrait-stage { transform: translate3d(0, 92px, 0); }
+  .portrait-stage { transform: none; }
   .wordmark { animation: none; transform: none; }
   .wordmark-face { animation: none; background-position: 50% 0; }
   [data-reveal] { opacity: 1; transform: none; }
