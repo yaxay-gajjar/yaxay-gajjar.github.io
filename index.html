@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -8,7 +8,7 @@
       name="description"
       content="Yaxay Gajjar — Group CHRO, HR Systems Architect, and Founder of PeopleAxis Advisory. HR operating systems, payroll governance, AI-assisted screening, and statutory architecture."
     />
-    <meta name="theme-color" content="#F7F5F0" />
+    <meta name="theme-color" content="#0E1012" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,12 +20,12 @@
       (function () {
         try {
           var theme = localStorage.getItem('yg-theme');
-          if (theme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            document.documentElement.style.colorScheme = 'dark';
-          } else {
+          if (theme === 'light') {
             document.documentElement.setAttribute('data-theme', 'light');
             document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.style.colorScheme = 'dark';
           }
         } catch (e) {}
       })();

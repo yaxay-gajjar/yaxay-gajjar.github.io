@@ -20,9 +20,9 @@ const AppContext = createContext<AppContextValue | null>(null)
 
 function readTheme(): ThemeMode {
   try {
-    return localStorage.getItem('yg-theme') === 'dark' ? 'dark' : 'light'
+    return localStorage.getItem('yg-theme') === 'light' ? 'light' : 'dark'
   } catch {
-    return 'light'
+    return 'dark'
   }
 }
 
