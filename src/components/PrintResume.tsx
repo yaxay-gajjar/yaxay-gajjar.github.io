@@ -1,16 +1,14 @@
-import { about, advisory, career, education, identity, systems } from '../data/content'
+import { about, advisory, career, education, hiringNote, identity, systems } from '../data/content'
 
 export function PrintResume() {
   return (
     <article className="print-only print-sheet">
       <header>
-        <p>Executive Profile</p>
+        <p>Executive profile</p>
         <h1 className="print-only">{identity.legalName}</h1>
+        <p>Group CHRO, AtomSource Industries · Founder, PeopleAxis Advisory · Surat, India</p>
         <p>
-          Group CHRO, AtomSource Industries · Founder, PeopleAxis Advisory · {identity.location}
-        </p>
-        <p>
-          {identity.emails.chro} · {identity.emails.advisory} · {identity.phones.map((p) => p.display).join(' · ')}
+          {identity.emails.chro} · {identity.emails.advisory} · {identity.phones.map((phone) => phone.display).join(' · ')}
         </p>
         <p>{identity.linkedin}</p>
       </header>
@@ -19,21 +17,17 @@ export function PrintResume() {
         <h2>Summary</h2>
         <p>{about.summary}</p>
         <p>{about.specialism}</p>
-        <ul>
-          {about.highlights.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <p>{hiringNote}</p>
       </section>
 
       <section>
-        <h2>HR & AI systems</h2>
+        <h2>Selected HR systems</h2>
         {systems.map((system) => (
           <div key={system.id}>
             <h3>
               {system.title} — {system.org}
             </h3>
-            <p>{system.architecture}</p>
+            <p>{system.built}</p>
           </div>
         ))}
       </section>
@@ -59,7 +53,6 @@ export function PrintResume() {
 
       <section>
         <h2>PeopleAxis Advisory</h2>
-        <p>{advisory.tagline}</p>
         <p>{advisory.overview}</p>
       </section>
 
@@ -67,7 +60,7 @@ export function PrintResume() {
         <h2>Education</h2>
         {education.map((item) => (
           <p key={item.school}>
-            {item.school} — {item.credential} ({item.period})
+            {item.credential} — {item.school}
           </p>
         ))}
       </section>

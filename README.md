@@ -2,21 +2,15 @@
 
 Personal website for Yaxay Gajjar, Group CHRO at AtomSource Industries and Founder of PeopleAxis Advisory.
 
-The public site is a single professional portfolio:
+Live site: https://yaxay-gajjar.github.io/
 
 - `#/` Home
 - `#/work` Selected HR systems
-- `#/work/:id` Case detail
+- `#/work/:id` Case study
+- `#/advisory` PeopleAxis Advisory
 - `#/about` Experience and education
-- `#/resume` Printable resume
+- `#/resume` Resume and PDF download
 - `#/contact` Direct contact
-
-Earlier review versions remain available at `#/proof` and `#/studio`. They are not linked from the main site.
-
-## Stack
-
-- Vite, React, TypeScript
-- Hash routing so refreshes work on static hosts
 
 ## Scripts
 
@@ -26,7 +20,3 @@ npm run dev
 npm run build
 npm run preview
 ```
-
-## Content
-
-Roles, dates, clients, education, systems, and contact details come from Yaxay Gajjar’s verified LinkedIn profile and documented HR systems.

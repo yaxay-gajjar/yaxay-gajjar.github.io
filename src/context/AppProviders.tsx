@@ -7,13 +7,11 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { ProfileMode, ThemeMode } from '../data/content'
+import type { ThemeMode } from '../data/content'
 
 type AppContextValue = {
   theme: ThemeMode
-  mode: ProfileMode
   toggleTheme: () => void
-  setMode: (mode: ProfileMode) => void
 }
 
 const AppContext = createContext<AppContextValue | null>(null)
@@ -26,27 +24,14 @@ function readTheme(): ThemeMode {
   }
 }
 
-function readMode(): ProfileMode {
-  try {
-    return localStorage.getItem('yg-mode') === 'advisory' ? 'advisory' : 'chro'
-  } catch {
-    return 'chro'
-  }
-}
-
 export function AppProviders({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>(readTheme)
-  const [mode, setModeState] = useState<ProfileMode>(readMode)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     document.documentElement.style.colorScheme = theme
     const meta = document.querySelector('meta[name="theme-color"]')
-    const version = document.documentElement.getAttribute('data-version')
-    if (meta && version === 'proof') {
-      meta.setAttribute('content', theme === 'dark' ? '#070f1d' : '#f4f7fb')
-    }
-    if (meta && version === 'site') {
+    if (meta) {
       meta.setAttribute('content', theme === 'dark' ? '#141311' : '#f7f4ee')
     }
     try {
@@ -56,26 +41,11 @@ export function AppProviders({ children }: { children: ReactNode }) {
     }
   }, [theme])
 
-  useEffect(() => {
-    try {
-      localStorage.setItem('yg-mode', mode)
-    } catch {
-      /* ignore */
-    }
-  }, [mode])
-
   const toggleTheme = useCallback(() => {
     setTheme((current) => (current === 'light' ? 'dark' : 'light'))
   }, [])
 
-  const setMode = useCallback((next: ProfileMode) => {
-    setModeState(next)
-  }, [])
-
-  const value = useMemo(
-    () => ({ theme, mode, toggleTheme, setMode }),
-    [theme, mode, toggleTheme, setMode],
-  )
+  const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme])
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
 }
