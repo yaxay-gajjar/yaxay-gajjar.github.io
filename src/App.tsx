@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   advisory,
+  capabilities,
   cases,
   contacts,
   heroStats,
   metrics,
   navLinks,
   organisations,
+  overview,
   profile,
   resumeHref,
   resumeName,
@@ -553,11 +555,41 @@ export default function App() {
                 width={800}
                 height={800}
               />
+              <img
+                className="hero-signature"
+                src="/yaxay-signature.png"
+                alt="Signature of Yaxay B. Gajjar"
+                width={484}
+                height={184}
+              />
             </div>
           </div>
           <a className="scroll-cue" href="#impact">
             scroll
           </a>
+        </section>
+
+        <section className="section" id="overview">
+          <div className="shell">
+            <header className="section-head split-head" data-reveal>
+              <div>
+                <p className="eyebrow">
+                  <i />
+                  {overview.eyebrow}
+                </p>
+                <h2>{overview.heading}</h2>
+              </div>
+              <p>{overview.body}</p>
+            </header>
+            <ul className="overview-facts" data-reveal>
+              {overview.facts.map((fact) => (
+                <li key={fact.label} data-light>
+                  <span>{fact.label}</span>
+                  <strong>{fact.value}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className="section" id="impact">
@@ -596,6 +628,27 @@ export default function App() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="capabilities">
+          <div className="shell">
+            <header className="section-head" data-reveal>
+              <p className="eyebrow">
+                <i />
+                CHRO PILLARS
+              </p>
+              <h2>The operating work behind a multi-entity HR function.</h2>
+            </header>
+            <div className="capability-grid">
+              {capabilities.map((item) => (
+                <article key={item.number} data-reveal data-light>
+                  <span>{item.number}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -647,7 +700,7 @@ export default function App() {
 
         <section className="section" id="advisory">
           <div className="shell">
-            <header className="section-head split-head" data-reveal>
+            <header className="section-head split-head advisory-head" data-reveal>
               <div>
                 <p className="eyebrow">
                   <i />
@@ -655,7 +708,16 @@ export default function App() {
                 </p>
                 <h2>{advisory.heading}</h2>
               </div>
-              <p>{advisory.intro}</p>
+              <div className="advisory-intro">
+                <img
+                  className="peopleaxis-logo"
+                  src="/peopleaxis-logo.jpg"
+                  alt="PeopleAxis Advisory"
+                  width={200}
+                  height={200}
+                />
+                <p>{advisory.intro}</p>
+              </div>
             </header>
             <div className="advisory-grid">
               {advisory.services.map((service) => (
@@ -691,7 +753,7 @@ export default function App() {
                 <i />
                 CONTACT
               </p>
-              <h2>Let&apos;s build what&apos;s next.</h2>
+              <h2>Direct contact for group HR and advisory work.</h2>
             </header>
             <div className="contact-grid" data-reveal>
               <article data-light>
@@ -712,7 +774,7 @@ export default function App() {
                 <a href={`mailto:${contacts.advisoryEmail}`}>{contacts.advisoryEmail}</a>
                 <a href={contacts.advisoryPhoneHref}>{contacts.advisoryPhone}</a>
                 <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
-                  Direct WhatsApp
+                  WhatsApp {contacts.advisoryPhone}
                 </a>
               </article>
             </div>
@@ -738,7 +800,9 @@ export default function App() {
           </a>
           <p>Group CHRO · AtomSource Industries</p>
           <nav aria-label="Footer">
+            <a href="#overview">Overview</a>
             <a href="#impact">Impact</a>
+            <a href="#capabilities">Pillars</a>
             <a href="#signature-work">Work</a>
             <a href="#advisory">Advisory</a>
             <a href="#journey">Journey</a>

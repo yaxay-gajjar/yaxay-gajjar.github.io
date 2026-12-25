@@ -10,8 +10,53 @@ export const profile = {
   eyebrow: 'GROUP CHRO · ATOMSOURCE INDUSTRIES',
   headline: ['Building HR', 'systems that scale', 'multi-company groups.'] as const,
   intro:
-    '14+ years leading HR operations, statutory compliance, and hiring across manufacturing, energy, and multi-company groups in Gujarat and Maharashtra. Founder of PeopleAxis Advisory.',
+    '14+ years leading HR operations, statutory compliance, payroll control, and leadership hiring across manufacturing, energy, and multi-company groups in Gujarat and Maharashtra. Founder of PeopleAxis Advisory.',
 }
+
+export const overview = {
+  eyebrow: 'EXECUTIVE OVERVIEW',
+  heading: 'Group HR that can be run, audited, and handed over.',
+  body: 'Yaxay Gajjar is Group CHRO at AtomSource Industries, covering five verticals: ASI, ASM, ASB, ASAM, and ASCE. The work is multi-entity HR governance, digital onboarding, Keka HRMS, executive hiring, and statutory audit control across Gujarat and Maharashtra. He also founded PeopleAxis Advisory in August 2019, an independent HR advisory for manufacturing plants and multi-entity SMEs.',
+  facts: [
+    { label: 'Current mandate', value: 'Group CHRO, AtomSource Industries' },
+    { label: 'Group verticals', value: 'ASI · ASM · ASB · ASAM · ASCE' },
+    { label: 'Base', value: 'Surat, Gujarat, India' },
+    { label: 'Advisory', value: 'PeopleAxis Advisory, founded 2019' },
+  ],
+}
+
+export const capabilities = [
+  {
+    number: '01',
+    title: 'Group HR architecture',
+    text: 'One operating system across legal entities: joining, employee codes, master data, and the records each company has to keep distinct.',
+  },
+  {
+    number: '02',
+    title: 'Statutory compliance',
+    text: 'PF, ESIC, and labour-law files kept ready for inspection, with payroll tied to attendance and the employee master.',
+  },
+  {
+    number: '03',
+    title: 'Hiring systems',
+    text: 'Role benchmarks, structured interviews, and talent pipelines. At Elysium.India this cut time-to-hire by 30%.',
+  },
+  {
+    number: '04',
+    title: 'HRIS and payroll',
+    text: 'Keka, Odoo, and HR Portal setups that keep identity, attendance, salary registers, and policy on one employee record.',
+  },
+  {
+    number: '05',
+    title: 'Plant and corporate HR',
+    text: 'Workforce planning, shift and attendance discipline, and manager alignment across factory floors and office teams.',
+  },
+  {
+    number: '06',
+    title: 'Independent advisory',
+    text: 'PeopleAxis Advisory writes policies, appraisal frames, and statutory systems that a unit can keep running after the engagement.',
+  },
+]
 
 export const contacts = {
   chroEmail: 'yaxay.chro@atomsource.com',
@@ -197,8 +242,8 @@ export const cases: CaseStudy[] = [
     category: 'Aerowalk International · 2025–2026',
     title: 'Plant & Corporate HR Operations Scale-Up',
     summary:
-      'Workforce planning, plant-and-office HR operations, attendance discipline, and leadership alignment during growth.',
-    role: 'HR leadership',
+      'Workforce planning, plant-and-office HR operations, attendance discipline, and leadership alignment while Aerowalk International scaled in Surat.',
+    role: 'Head of HR / HR Manager',
     year: '2025–2026',
     tone: 'olive',
     visual: '/work/aerowalk.png',
@@ -245,8 +290,8 @@ export const cases: CaseStudy[] = [
     category: 'SARINE & Tech Mahindra · 2013–2019',
     title: 'Enterprise & Precision-Tech HR Operations',
     summary:
-      'HR operations, onboarding, employee relations, attendance and payroll coordination, and statutory compliance across technology and engineering teams.',
-    role: 'HR operations',
+      'Assistant Manager HR at Tech Mahindra, then AGM HR at SARINE: onboarding, employee relations, attendance and payroll coordination, and statutory compliance.',
+    role: 'Assistant Manager HR / AGM HR',
     year: '2013–2019',
     tone: 'deep',
     visual: '/work/enterprise.png',
@@ -273,21 +318,21 @@ export const advisory = {
     {
       number: '01 / HR AUDITS & COMPLIANCE',
       title: 'Statutory files that stand up to inspection.',
-      text: 'PF, ESIC, and labour-law gap reviews, audit preparation, and register systems a unit can keep current after the engagement.',
+      text: 'PF, ESIC, and labour-law gap reviews, audit preparation, and register systems a manufacturing unit can keep current after the engagement.',
       href: 'mailto:peopleaxisadvisory@gmail.com',
       label: 'Discuss a compliance review',
     },
     {
       number: '02 / POLICY & ORG DESIGN',
       title: 'Handbooks and roles written for real teams.',
-      text: 'Employee handbooks, role clarity, appraisal frameworks, and hiring workflows built for plant and office teams, not for a shelf.',
+      text: 'Employee handbooks, role clarity, appraisal frameworks, and hiring workflows written for plant and office teams that have to use them.',
       href: 'mailto:peopleaxisadvisory@gmail.com',
       label: 'Discuss policy and structure',
     },
     {
       number: '03 / HRIS & AUTOMATION',
       title: 'Employee data that stays in one place.',
-      text: 'Digitised onboarding, attendance and payroll alignment, and master employee data systems that cut manual errors.',
+      text: 'Digitised onboarding, attendance and payroll alignment, and master employee data systems that keep one record for HR, payroll, and audit.',
       href: 'mailto:peopleaxisadvisory@gmail.com',
       label: 'Discuss HR systems',
     },
@@ -396,10 +441,10 @@ export const careerRoles: CareerRole[] = [
   },
   {
     id: 'hgel',
-    period: 'Surat',
+    period: 'Surat operations',
     role: 'HR Manager',
     org: 'Heaven Green Energy Ltd (HGEL) & Qbits Energy',
-    location: 'Heaven Green Energy Ltd & Qbits Energy · Surat, Gujarat',
+    location: 'Surat, Gujarat',
     summary:
       'Ran end-to-end HR operations for HGEL and Qbits Energy, with one employee master, payroll reconciliation, and shared policy control.',
     points: [
@@ -439,7 +484,7 @@ export const careerRoles: CareerRole[] = [
     org: 'SARINE',
     location: 'Precision technology',
     summary:
-      'Led HR operations for precision-technology teams, covering recruitment, employee relations, performance coordination, and compliance.',
+      'Led HR for SARINE precision-technology teams: recruitment, employee relations, performance coordination, job analysis, and statutory compliance.',
     points: [
       'HR operations and recruitment for precision-technology teams.',
       'Employee relations and first-line people issues.',
@@ -458,7 +503,7 @@ export const careerRoles: CareerRole[] = [
     org: 'Tech Mahindra',
     location: 'Technology operations',
     summary:
-      'Progressed into HR leadership, managing onboarding, employee relations, attendance and payroll coordination, and statutory compliance support.',
+      'Assistant Manager HR at Tech Mahindra, running onboarding, employee relations, attendance and payroll coordination, and statutory compliance support.',
     points: [
       'Onboarding and employee records for new joiners.',
       'Employee relations and day-to-day people queries.',
@@ -466,24 +511,6 @@ export const careerRoles: CareerRole[] = [
       'Statutory compliance support, including PF and ESIC records.',
     ],
     tags: ['Onboarding', 'Employee Relations', 'Payroll Coordination', 'Statutory Compliance'],
-    entities: ['Tech Mahindra'],
-    filters: ['corporate'],
-    current: false,
-  },
-  {
-    id: 'techmahindra-care',
-    period: 'Nov 2012 – Oct 2013',
-    role: 'Customer Care Executive',
-    org: 'Tech Mahindra',
-    location: 'Customer operations · 2012–2013',
-    summary:
-      'Started at Tech Mahindra in customer care, handling technical support, escalations, and service quality before moving into HR.',
-    points: [
-      'Technical customer care for assigned accounts.',
-      'Escalation handling when a case needed a higher desk.',
-      'Service-quality follow-through on open tickets.',
-    ],
-    tags: ['Customer Care', 'Escalations', 'Service Quality'],
     entities: ['Tech Mahindra'],
     filters: ['corporate'],
     current: false,
@@ -498,20 +525,33 @@ export const education = [
 
 export const navLinks = [
   { id: 'home', number: '01', label: 'Home', href: '#home' },
-  { id: 'impact', number: '02', label: 'Impact', href: '#impact' },
-  { id: 'work', number: '03', label: 'Work', href: '#signature-work' },
-  { id: 'advisory', number: '04', label: 'Advisory', href: '#advisory' },
-  { id: 'journey', number: '05', label: 'Journey', href: '#journey' },
-  { id: 'contact', number: '06', label: 'Contact', href: '#contact' },
-  { id: 'resume', number: '07', label: 'Resume PDF', href: resumeHref, external: true },
-  { id: 'linkedin', number: '08', label: 'LinkedIn', href: contacts.linkedin, external: true },
+  { id: 'overview', number: '02', label: 'Overview', href: '#overview' },
+  { id: 'impact', number: '03', label: 'Impact', href: '#impact' },
+  { id: 'capabilities', number: '04', label: 'Pillars', href: '#capabilities' },
+  { id: 'work', number: '05', label: 'Work', href: '#signature-work' },
+  { id: 'advisory', number: '06', label: 'Advisory', href: '#advisory' },
+  { id: 'journey', number: '07', label: 'Journey', href: '#journey' },
+  { id: 'contact', number: '08', label: 'Contact', href: '#contact' },
+  { id: 'resume', number: '09', label: 'Resume PDF', href: resumeHref, external: true },
+  { id: 'linkedin', number: '10', label: 'LinkedIn', href: contacts.linkedin, external: true },
 ] as const
 
-export const sectionIds = ['home', 'impact', 'signature-work', 'advisory', 'journey', 'contact'] as const
+export const sectionIds = [
+  'home',
+  'overview',
+  'impact',
+  'capabilities',
+  'signature-work',
+  'advisory',
+  'journey',
+  'contact',
+] as const
 
 export const sectionLabels: Record<(typeof sectionIds)[number], string> = {
   home: 'Home',
+  overview: 'Overview',
   impact: 'Impact',
+  capabilities: 'Pillars',
   'signature-work': 'Work',
   advisory: 'Advisory',
   journey: 'Journey',
