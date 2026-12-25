@@ -294,72 +294,199 @@ export const advisory = {
   ],
 }
 
-export const currentRoles = [
+export type CareerFilter = 'all' | 'current' | 'corporate' | 'advisory'
+
+export type CareerRole = {
+  id: string
+  period: string
+  role: string
+  org: string
+  location: string
+  summary: string
+  points: string[]
+  tags: string[]
+  entities: string[]
+  filters: Exclude<CareerFilter, 'all'>[]
+  current: boolean
+}
+
+export const careerFilters: { id: CareerFilter; label: string }[] = [
+  { id: 'all', label: 'All Roles' },
+  { id: 'current', label: 'Current Roles' },
+  { id: 'corporate', label: 'Corporate Leadership' },
+  { id: 'advisory', label: 'Advisory' },
+]
+
+export const careerRoles: CareerRole[] = [
   {
+    id: 'atomsource',
     period: 'Oct 2026 – Present',
     role: 'Group CHRO',
     org: 'AtomSource Industries',
-    detail: 'Gujarat & Maharashtra · 5 verticals: ASI, ASM, ASB, ASAM, ASCE',
+    location: 'Gujarat & Maharashtra · 5 verticals: ASI, ASM, ASB, ASAM, ASCE',
+    summary:
+      'Leads group HR across five AtomSource companies, with one operating system for joining, employee records, HRMS, executive hiring, and statutory control.',
     points: [
-      'Group-wide HR strategy, workforce planning, and organisation design across five verticals.',
-      'Policies, SOPs, and statutory compliance covering PF, ESIC, Factory and Labour Acts.',
-      'Leadership hiring, onboarding, capability building, KRA/KPI design, HRIS, and HR MIS.',
+      'Multi-entity HR governance across ASI, ASM, ASB, ASAM, and ASCE.',
+      'Unified digital onboarding, entity-wise employee coding, and a single master register.',
+      'Keka HRMS rollout covering legal entities, compensation, work locations, and master data.',
+      'Executive hiring and statutory audit controls for PF, ESIC, and labour law.',
     ],
+    tags: ['Group HR Architecture', 'Statutory Compliance', 'Hiring Systems', 'HRIS'],
+    entities: ['ASI', 'ASM', 'ASB', 'ASAM', 'ASCE'],
+    filters: ['current', 'corporate'],
+    current: true,
   },
   {
+    id: 'peopleaxis',
     period: 'Aug 2019 – Present',
     role: 'Founder',
     org: 'PeopleAxis Advisory',
-    detail: 'Independent HR Advisory',
+    location: 'Independent HR Advisory · Gujarat & Maharashtra',
+    summary:
+      'Independent HR consulting for manufacturing plants and multi-entity SMEs, covering statutory files, written policy, appraisals, and HRIS workflows.',
     points: [
-      'Independent HR advisory for manufacturing units, multi-entity groups, and growing organisations.',
-      'HR strategy, operations, hiring, statutory compliance, employee relations, policies, HR audit, HRIS, and organisation structure.',
+      'Statutory compliance audits for PF, ESIC, and labour-law records.',
+      'HR policy handbooks written for plant and office teams.',
+      'Appraisal frameworks with KRAs and KPIs a manager can use.',
+      'HRIS workflows that keep employee records in one place.',
     ],
+    tags: ['Advisory', 'Statutory Compliance', 'Policy Design', 'HRIS'],
+    entities: ['Manufacturing plants', 'Multi-entity SMEs'],
+    filters: ['current', 'advisory'],
+    current: true,
   },
-]
-
-export const priorRoles = [
   {
+    id: 'aerowalk-head',
     period: 'Apr 2026 – Sep 2026',
     role: 'Head of Human Resources',
     org: 'Aerowalk International India Pvt Ltd',
-    detail: 'People strategy, workforce planning, talent acquisition, HRIS, and compliance.',
+    location: 'Surat, Gujarat',
+    summary:
+      'Led plant and corporate HR through a growth period, covering workforce planning, attendance discipline, compliance, and leadership alignment.',
+    points: [
+      'Workforce planning for plant and office teams.',
+      'Shift and attendance discipline tied to the employee record.',
+      'Statutory compliance and day-to-day HR operations.',
+      'Leadership alignment on people decisions across factory and corporate teams.',
+    ],
+    tags: ['Plant HR', 'Workforce Planning', 'Attendance', 'Statutory Compliance'],
+    entities: ['Plant', 'Corporate'],
+    filters: ['corporate'],
+    current: false,
   },
   {
+    id: 'aerowalk-manager',
     period: 'Apr 2025 – Mar 2026',
     role: 'HR Manager',
     org: 'Aerowalk International India Pvt Ltd',
-    detail: 'HR leadership covering statutory practice and HR operations. Brands include Aeroblu, Puntoblu, Lilblu, and Aeros.',
+    location: 'Surat, Gujarat',
+    summary:
+      'Ran HR operations for Aerowalk International, including statutory practice, hiring support, and plant-and-office employee administration.',
+    points: [
+      'Plant and corporate HR operations across Aeroblu, Puntoblu, Lilblu, and Aeros.',
+      'Attendance, employee records, and statutory files kept in working order.',
+      'Hiring and joining support for factory and office roles.',
+      'Day-to-day employee queries handled with managers on the floor and in the office.',
+    ],
+    tags: ['HR Operations', 'Statutory Compliance', 'Plant HR', 'Hiring Systems'],
+    entities: ['Aeroblu', 'Puntoblu', 'Lilblu', 'Aeros'],
+    filters: ['corporate'],
+    current: false,
   },
   {
-    period: 'Surat, Gujarat',
+    id: 'hgel',
+    period: 'Surat',
     role: 'HR Manager',
     org: 'Heaven Green Energy Ltd (HGEL) & Qbits Energy',
-    detail: 'Payroll governance, attendance reconciliation, and employee-master control.',
+    location: 'Heaven Green Energy Ltd & Qbits Energy · Surat, Gujarat',
+    summary:
+      'Ran end-to-end HR operations for HGEL and Qbits Energy, with one employee master, payroll reconciliation, and shared policy control.',
+    points: [
+      'End-to-end HR operations across both energy entities.',
+      'Centralised employee master data governance.',
+      'Payroll reconciliation controls against attendance and the salary register.',
+      'HR policy management for HGEL and Qbits Energy.',
+    ],
+    tags: ['Master Data', 'Payroll Controls', 'HR Policy', 'HR Operations'],
+    entities: ['HGEL', 'Qbits Energy'],
+    filters: ['corporate'],
+    current: false,
   },
   {
+    id: 'elysium',
     period: 'Dec 2019 – Mar 2025',
     role: 'Head of HR',
     org: 'Elysium.India',
-    detail: 'Built the HR function from the ground up. Cut time-to-hire by 30% through structured hiring workflows, role benchmarks, and talent pipelines.',
+    location: 'Surat, Gujarat',
+    summary:
+      'Built the HR function from scratch, then ran hiring, policy, and statutory compliance as the manufacturing business expanded.',
+    points: [
+      'Set up HR policies, SOPs, and the operating rhythm for a function that did not previously exist.',
+      'Role benchmarks, structured hiring workflows, and talent pipelines.',
+      'Time-to-hire cut by 30% through those hiring systems.',
+      'Statutory compliance kept clean across PF, ESIC, and labour-law files.',
+    ],
+    tags: ['HR from Scratch', 'Hiring Systems', 'Statutory Compliance', 'HRIS'],
+    entities: ['Elysium.India'],
+    filters: ['corporate'],
+    current: false,
   },
   {
+    id: 'sarine',
     period: 'Jan 2018 – Nov 2019',
     role: 'AGM HR',
     org: 'SARINE',
-    detail: 'Job analysis, competency mapping, training needs, performance monitoring, and employee relations.',
+    location: 'Precision technology',
+    summary:
+      'Led HR operations for precision-technology teams, covering recruitment, employee relations, performance coordination, and compliance.',
+    points: [
+      'HR operations and recruitment for precision-technology teams.',
+      'Employee relations and first-line people issues.',
+      'Performance coordination, including job analysis, competency mapping, and training needs.',
+      'Statutory compliance support for the HR function.',
+    ],
+    tags: ['HR Operations', 'Recruitment', 'Employee Relations', 'Performance'],
+    entities: ['SARINE'],
+    filters: ['corporate'],
+    current: false,
   },
   {
+    id: 'techmahindra-hr',
     period: 'Nov 2013 – Dec 2017',
     role: 'Assistant Manager HR',
     org: 'Tech Mahindra',
-    detail: 'HR operations, onboarding, employee relations, attendance and payroll coordination, and statutory compliance.',
+    location: 'Technology operations',
+    summary:
+      'Progressed into HR leadership, managing onboarding, employee relations, attendance and payroll coordination, and statutory compliance support.',
+    points: [
+      'Onboarding and employee records for new joiners.',
+      'Employee relations and day-to-day people queries.',
+      'Attendance and payroll coordination with operations.',
+      'Statutory compliance support, including PF and ESIC records.',
+    ],
+    tags: ['Onboarding', 'Employee Relations', 'Payroll Coordination', 'Statutory Compliance'],
+    entities: ['Tech Mahindra'],
+    filters: ['corporate'],
+    current: false,
   },
   {
+    id: 'techmahindra-care',
     period: 'Nov 2012 – Oct 2013',
     role: 'Customer Care Executive',
     org: 'Tech Mahindra',
-    detail: 'Technical customer care, including support, escalation handling, and service quality.',
+    location: 'Customer operations · 2012–2013',
+    summary:
+      'Started at Tech Mahindra in customer care, handling technical support, escalations, and service quality before moving into HR.',
+    points: [
+      'Technical customer care for assigned accounts.',
+      'Escalation handling when a case needed a higher desk.',
+      'Service-quality follow-through on open tickets.',
+    ],
+    tags: ['Customer Care', 'Escalations', 'Service Quality'],
+    entities: ['Tech Mahindra'],
+    filters: ['corporate'],
+    current: false,
   },
 ]
 

@@ -3,13 +3,10 @@ import {
   advisory,
   cases,
   contacts,
-  currentRoles,
-  education,
   heroStats,
   metrics,
   navLinks,
   organisations,
-  priorRoles,
   profile,
   resumeHref,
   resumeName,
@@ -17,6 +14,7 @@ import {
   sectionLabels,
   type CaseStudy,
 } from './data'
+import { JourneySection } from './journey'
 import { WorkShowcase } from './visuals'
 
 function ArrowIcon() {
@@ -683,73 +681,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section" id="journey">
-          <div className="shell">
-            <header className="section-head" data-reveal>
-              <p className="eyebrow">
-                <i />
-                JOURNEY
-              </p>
-              <h2>Current roles, prior leadership, and education.</h2>
-            </header>
-
-            <div className="journey-block" data-reveal>
-              <h3>Current Roles</h3>
-              <ol className="timeline">
-                {currentRoles.map((role) => (
-                  <li key={role.role + role.org}>
-                    <p className="timeline-period">{role.period}</p>
-                    <div>
-                      <h4>
-                        {role.role} — {role.org}
-                      </h4>
-                      <p className="timeline-detail">{role.detail}</p>
-                      <ul>
-                        {role.points.map((point) => (
-                          <li key={point}>{point}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="journey-block" data-reveal>
-              <h3>Prior Leadership</h3>
-              <ol className="timeline">
-                {priorRoles.map((role) => (
-                  <li key={role.role + role.org + role.period}>
-                    <p className="timeline-period">{role.period}</p>
-                    <div>
-                      <h4>
-                        {role.role} — {role.org}
-                      </h4>
-                      <p className="timeline-detail">{role.detail}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="journey-block" data-reveal>
-              <h3>Education</h3>
-              <ul className="education-list">
-                {education.map((item) => (
-                  <li key={item.credential}>
-                    <strong>{item.credential}</strong>
-                    <span>{item.school}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <a className="btn btn-fill" href={resumeHref} download={resumeName}>
-              Download PDF Resume
-              <ArrowIcon />
-            </a>
-          </div>
-        </section>
+        <JourneySection />
 
         <section className="contact-section" id="contact">
           <div className="contact-glow" aria-hidden="true" />
