@@ -261,20 +261,23 @@ export default function App() {
   }
 
   useEffect(() => {
-    const nodes = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((node): node is HTMLElement => Boolean(node))
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible?.target.id) setActiveSection(visible.target.id as (typeof sectionIds)[number])
-      },
-      { rootMargin: '-35% 0px -45% 0px', threshold: [0.15, 0.35, 0.6] },
-    )
-    nodes.forEach((node) => observer.observe(node))
-    return () => observer.disconnect()
+    const updateActiveSection = () => {
+      const marker = window.innerHeight * 0.38
+      let current: (typeof sectionIds)[number] = sectionIds[0]
+      for (const id of sectionIds) {
+        const node = document.getElementById(id)
+        if (!node) continue
+        if (node.getBoundingClientRect().top <= marker) current = id
+      }
+      setActiveSection(current)
+    }
+    updateActiveSection()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
   }, [])
 
   useEffect(() => {
