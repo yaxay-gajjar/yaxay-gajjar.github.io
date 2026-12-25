@@ -17,7 +17,7 @@ import {
   sectionLabels,
   type CaseStudy,
 } from './data'
-import { CaseVisual } from './visuals'
+import { WorkShowcase } from './visuals'
 
 function ArrowIcon() {
   return (
@@ -68,32 +68,20 @@ function HeroCanvas({ reduced }: { reduced: boolean }) {
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
     }
 
-    const draw = (time: number) => {
+    const draw = () => {
       context.clearRect(0, 0, width, height)
-      const glow = context.createRadialGradient(width * 0.78, height * 0.42, 20, width * 0.78, height * 0.42, width * 0.42)
-      glow.addColorStop(0, 'rgba(255,152,0,0.16)')
+      const glow = context.createRadialGradient(width * 0.78, height * 0.38, 20, width * 0.78, height * 0.38, width * 0.46)
+      glow.addColorStop(0, 'rgba(255,152,0,0.14)')
       glow.addColorStop(1, 'rgba(0,0,0,0)')
       context.fillStyle = glow
       context.fillRect(0, 0, width, height)
 
-      context.strokeStyle = 'rgba(255,179,77,0.07)'
-      context.lineWidth = 1
-      for (let i = 0; i < 7; i += 1) {
-        context.beginPath()
-        const offset = reduced ? i * 28 : i * 28 + Math.sin(time / 2400 + i) * 10
-        for (let x = 0; x <= width; x += 16) {
-          const y = height * 0.62 + Math.sin(x / 90 + i) * 18 + offset
-          if (x === 0) context.moveTo(x, y)
-          else context.lineTo(x, y)
-        }
-        context.stroke()
-      }
-
-      particles.forEach((particle) => {
+      particles.forEach((particle, index) => {
         if (!reduced) particle.y = (particle.y + particle.s) % 1
-        context.fillStyle = 'rgba(255,208,145,0.28)'
+        const x = 0.42 * width + particle.x * width * 0.58
+        context.fillStyle = index % 4 === 0 ? 'rgba(255,179,77,0.42)' : 'rgba(255,220,180,0.28)'
         context.beginPath()
-        context.arc(particle.x * width, particle.y * height, particle.r, 0, Math.PI * 2)
+        context.arc(x, particle.y * height, particle.r, 0, Math.PI * 2)
         context.fill()
       })
 
@@ -101,7 +89,7 @@ function HeroCanvas({ reduced }: { reduced: boolean }) {
     }
 
     resize()
-    draw(0)
+    draw()
     window.addEventListener('resize', resize)
     return () => {
       cancelAnimationFrame(frame)
@@ -164,9 +152,13 @@ function CountUp({
 function CaseModal({
   item,
   onClose,
+  onPrev,
+  onNext,
 }: {
   item: CaseStudy
   onClose: () => void
+  onPrev: () => void
+  onNext: () => void
 }) {
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -174,6 +166,8 @@ function CaseModal({
     closeRef.current?.focus()
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
+      if (event.key === 'ArrowLeft') onPrev()
+      if (event.key === 'ArrowRight') onNext()
     }
     window.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
@@ -181,7 +175,7 @@ function CaseModal({
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [onClose])
+  }, [onClose, onNext, onPrev])
 
   return (
     <div className="modal-root" role="presentation" onClick={onClose}>
@@ -205,6 +199,7 @@ function CaseModal({
         <p className="case-modal-meta">
           {item.role} · {item.year}
         </p>
+        <img className="case-modal-visual" src={item.visual} alt="" width={1120} height={840} />
         <div className="case-modal-grid">
           <section>
             <h3>Scope</h3>
@@ -223,6 +218,15 @@ function CaseModal({
             <p>{item.outcome}</p>
           </section>
         </div>
+        <div className="case-modal-nav">
+          <button type="button" className="btn btn-line" onClick={onPrev}>
+            Previous
+          </button>
+          <button type="button" className="btn btn-fill" onClick={onNext}>
+            Next
+            <ArrowIcon />
+          </button>
+        </div>
       </article>
     </div>
   )
@@ -234,7 +238,13 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<(typeof sectionIds)[number]>('home')
   const [openCase, setOpenCase] = useState<string | null>(null)
   const portraitRef = useRef<HTMLDivElement>(null)
-  const selectedCase = useMemo(() => cases.find((item) => item.id === openCase) ?? null, [openCase])
+  const selectedIndex = useMemo(() => cases.findIndex((item) => item.id === openCase), [openCase])
+  const selectedCase = selectedIndex >= 0 ? cases[selectedIndex] : null
+  const openAdjacentCase = (step: number) => {
+    if (selectedIndex < 0) return
+    const next = (selectedIndex + step + cases.length) % cases.length
+    setOpenCase(cases[next]?.id ?? null)
+  }
 
   useEffect(() => {
     const nodes = sectionIds
@@ -312,6 +322,62 @@ export default function App() {
     return () => {
       window.removeEventListener('pointermove', onMove)
       node.removeEventListener('pointerleave', onLeave)
+    }
+  }, [reduced])
+
+  useEffect(() => {
+    const stack = document.querySelector<HTMLElement>('.work-stack')
+    if (!stack) return
+    const cards = [...stack.querySelectorAll<HTMLElement>('.stack-card')]
+    const stacked = window.matchMedia(
+      'screen and (min-width: 901px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)',
+    )
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      if (!stacked.matches) {
+        cards.forEach((card) => {
+          card.removeAttribute('data-stack-covered')
+          const panel = card.querySelector<HTMLElement>('.stack-panel')
+          panel?.style.removeProperty('--stack-scale')
+          panel?.style.removeProperty('--stack-dim')
+        })
+        return
+      }
+      const tops = cards.map((card) => card.getBoundingClientRect().top)
+      cards.forEach((card, index) => {
+        const panel = card.querySelector<HTMLElement>('.stack-panel')
+        if (!panel) return
+        const nextTop = tops[index + 1]
+        const covered =
+          index < cards.length - 1 && nextTop !== undefined && nextTop <= tops[index] + 72
+        card.toggleAttribute('data-stack-covered', covered)
+        if (!covered || nextTop === undefined) {
+          panel.style.setProperty('--stack-scale', '1')
+          panel.style.setProperty('--stack-dim', '1')
+          return
+        }
+        const height = Math.max(panel.offsetHeight, 1)
+        const progress = Math.min(1, Math.max(0, (tops[index] + 72 - nextTop) / height + 0.18))
+        panel.style.setProperty('--stack-scale', `${(1 - progress * 0.055).toFixed(3)}`)
+        panel.style.setProperty('--stack-dim', `${(1 - progress * 0.16).toFixed(3)}`)
+      })
+    }
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    stacked.addEventListener('change', schedule)
+    update()
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      stacked.removeEventListener('change', schedule)
+      cancelAnimationFrame(frame)
     }
   }, [reduced])
 
@@ -430,11 +496,17 @@ export default function App() {
       <main>
         <section className="hero" id="home">
           <HeroCanvas reduced={reduced} />
-          <p className="wordmark" aria-hidden="true">
-            YAXAY GAJJAR
-          </p>
+          <div className="hero-nebula" aria-hidden="true" />
           <div className="shell hero-grid">
             <div className="hero-copy">
+              <p className="wordmark" aria-hidden="true">
+                <span className="wordmark-depth">
+                  YAXAY GAJJAR <em>@YG</em>
+                </span>
+                <span className="wordmark-face">
+                  YAXAY GAJJAR <em>@YG</em>
+                </span>
+              </p>
               <p className="eyebrow">
                 <b />
                 {profile.eyebrow}
@@ -467,8 +539,22 @@ export default function App() {
               </div>
             </div>
             <div className="portrait-stage" ref={portraitRef}>
-              <div className="portrait-rim" />
-              <img src="/yaxay-gajjar.png" alt="Portrait of Yaxay Gajjar" width={800} height={800} />
+              <div className="portrait-backlight" aria-hidden="true" />
+              <img
+                className="portrait-rim"
+                src="/yaxay-gajjar-cutout.png"
+                alt=""
+                width={800}
+                height={800}
+                aria-hidden="true"
+              />
+              <img
+                className="portrait-cutout"
+                src="/yaxay-gajjar-cutout.png"
+                alt="Portrait of Yaxay Gajjar"
+                width={800}
+                height={800}
+              />
             </div>
           </div>
           <a className="scroll-cue" href="#impact">
@@ -523,7 +609,7 @@ export default function App() {
                 <i />
                 SELECTED WORK
               </p>
-              <h2>Systems built for scale and compliance.</h2>
+              <h2>Eight HR systems built for groups that have to run every month.</h2>
             </header>
             <div className="work-stack">
               {cases.map((item, index) => (
@@ -552,7 +638,7 @@ export default function App() {
                       </button>
                     </div>
                     <div className="stack-art">
-                      <CaseVisual id={item.id} title={`${item.title} system view`} />
+                      <WorkShowcase item={item} onOpen={() => setOpenCase(item.id)} />
                     </div>
                   </div>
                 </article>
@@ -738,7 +824,14 @@ export default function App() {
         <div className="shell footer-base">© 2026 Yaxay Gajjar · Surat, Gujarat, India</div>
       </footer>
 
-      {selectedCase ? <CaseModal item={selectedCase} onClose={() => setOpenCase(null)} /> : null}
+      {selectedCase ? (
+        <CaseModal
+          item={selectedCase}
+          onClose={() => setOpenCase(null)}
+          onPrev={() => openAdjacentCase(-1)}
+          onNext={() => openAdjacentCase(1)}
+        />
+      ) : null}
     </div>
   )
 }

@@ -64,6 +64,8 @@ export type CaseStudy = {
   role: string
   year: string
   tone: 'warm' | 'deep' | 'olive'
+  visual: string
+  pills: string[]
   scope: string
   built: string[]
   outcome: string
@@ -73,14 +75,16 @@ export const cases: CaseStudy[] = [
   {
     id: 'onboarding',
     index: '01',
-    tab: 'Case 01',
+    tab: 'Project 01',
     category: 'AtomSource Industries · 2026',
-    title: 'Multi-Vertical Onboarding Architecture',
+    title: 'Multi-Vertical Digital Onboarding Architecture',
     summary:
-      'Unified digital onboarding, automated employee coding for ASI, ASM, ASB, ASAM and ASCE, PDF document archival, and a single-source master register across five group companies.',
+      'Unified onboarding, entity-wise employee coding for ASI, ASM, ASB, ASAM and ASCE, PDF archival, and a single-source master register across five verticals.',
     role: 'Group CHRO',
     year: '2026',
     tone: 'warm',
+    visual: '/work/onboarding.png',
+    pills: ['ASI', 'ASM', 'ASB', 'ASAM', 'ASCE', 'PDF archive', 'Master register'],
     scope:
       'Joining across AtomSource Industries, Motion, Biotech, Advanced Materials, and Cell Energy. Each vertical needed the same identity, document, and record standard from the first intake.',
     built: [
@@ -93,16 +97,42 @@ export const cases: CaseStudy[] = [
       'Joiners across the five verticals enter one intake, receive a unique employee code, and land in a complete joining file on a single master register.',
   },
   {
-    id: 'compliance',
+    id: 'keka',
     index: '02',
-    tab: 'Case 02',
-    category: 'Manufacturing & Energy Groups',
-    title: 'Zero-Gap Statutory Compliance Framework',
+    tab: 'Project 02',
+    category: 'AtomSource Group · 2026',
+    title: 'Group HRMS & Multi-Entity Keka Rollout',
     summary:
-      'End-to-end PF, ESIC, and labour-law audit readiness, payroll alignment, and clean documentation controls that have closed with zero non-compliance findings.',
-    role: 'HR leadership',
-    year: 'Manufacturing & energy',
+      'Legal-entity hierarchy, compensation structure, work locations, and master employee data governance across the five AtomSource group companies.',
+    role: 'Group CHRO',
+    year: '2026',
     tone: 'deep',
+    visual: '/work/keka.png',
+    pills: ['Legal entities', 'Compensation', 'Work locations', 'Master data', 'Keka HRMS'],
+    scope:
+      'Group HRIS for AtomSource Industries, Motion, Biotech, Advanced Materials, and Cell Energy. Each company needed its own legal identity, pay structure, and work location, held on one employee master.',
+    built: [
+      'A legal-entity hierarchy covering the five AtomSource group companies.',
+      'Compensation structure mapped to the employing entity.',
+      'Work locations recorded for Gujarat and Maharashtra operations.',
+      'Master employee data governed in Keka so identity, pay, and location stay on one record.',
+    ],
+    outcome:
+      'The five group companies now sit on one HRMS, with legal entity, compensation, work location, and master employee data held together.',
+  },
+  {
+    id: 'compliance',
+    index: '03',
+    tab: 'Project 03',
+    category: 'Manufacturing & Energy Groups · 2018–Present',
+    title: 'Zero-Gap Statutory Compliance & Audit System',
+    summary:
+      'PF, ESIC, and labour-law audit readiness, statutory registers, and payroll controls, with audits closed with zero non-compliance findings.',
+    role: 'HR leadership',
+    year: '2018–Present',
+    tone: 'olive',
+    visual: '/work/compliance.png',
+    pills: ['PF', 'ESIC', 'Labour law', 'Registers', 'Payroll controls'],
     scope:
       'Statutory control for manufacturing and energy operations: PF, ESIC, labour-law files, payroll inputs, and the registers an inspector asks to see.',
     built: [
@@ -110,20 +140,21 @@ export const cases: CaseStudy[] = [
       'Payroll aligned to attendance and the employee master, so month-end is a close rather than a reconstruction.',
       'Documentation kept in a form that can be produced at audit, including state handbooks for Gujarat and Maharashtra where operations require them.',
     ],
-    outcome:
-      'PF, ESIC, and labour-law audits have been closed with zero non-compliance findings.',
+    outcome: 'PF, ESIC, and labour-law audits have been closed with zero non-compliance findings.',
   },
   {
     id: 'hiring',
-    index: '03',
-    tab: 'Case 03',
+    index: '04',
+    tab: 'Project 04',
     category: 'Elysium.India · 2019–2025',
     title: 'Building HR from Scratch & 30% Faster Hiring',
     summary:
-      'The HR function was built from the ground up: structured hiring workflows, role benchmarks, and talent pipelines that cut time-to-hire by 30%.',
+      'The HR function was built from zero: role benchmarks, structured hiring workflows, and talent pipelines that cut time-to-hire by 30%.',
     role: 'Head of HR',
     year: '2019–2025',
-    tone: 'olive',
+    tone: 'warm',
+    visual: '/work/hiring.png',
+    pills: ['Role benchmarks', 'Hiring workflows', 'Talent pipelines', '30% faster'],
     scope:
       'Elysium.India, a digital printing and sublimation paper manufacturer in Surat. From December 2019 to March 2025 the HR function had to be set up and then run as the company expanded.',
     built: [
@@ -134,6 +165,102 @@ export const cases: CaseStudy[] = [
     ],
     outcome:
       'Time-to-hire was cut by 30% through structured hiring workflows, role benchmarks, and talent pipelines.',
+  },
+  {
+    id: 'advisory',
+    index: '05',
+    tab: 'Project 05',
+    category: 'PeopleAxis Advisory · 2019–Present',
+    title: 'PeopleAxis Advisory — HR Systems for SMEs',
+    summary:
+      'Independent HR advisory helping manufacturing units and multi-entity SMEs in Gujarat and Maharashtra build policies, appraisals, and compliance systems.',
+    role: 'Founder',
+    year: '2019–Present',
+    tone: 'deep',
+    visual: '/work/advisory.png',
+    pills: ['Policies', 'Appraisals', 'Compliance', 'Gujarat', 'Maharashtra'],
+    scope:
+      'PeopleAxis Advisory, founded in August 2019, works with manufacturing units, multi-entity groups, and growing SMEs that need written people systems they can keep running.',
+    built: [
+      'Employee handbooks and policies written for plant and office teams.',
+      'Appraisal frameworks with KRAs and KPIs a manager can actually use.',
+      'PF, ESIC, and labour-law files prepared so a unit can produce them at inspection.',
+      'HRIS and master-data setups that keep employee records in one place.',
+    ],
+    outcome:
+      'Manufacturing units and SMEs leave with written policies, appraisal frames, and statutory files they can run after the engagement.',
+  },
+  {
+    id: 'aerowalk',
+    index: '06',
+    tab: 'Project 06',
+    category: 'Aerowalk International · 2025–2026',
+    title: 'Plant & Corporate HR Operations Scale-Up',
+    summary:
+      'Workforce planning, plant-and-office HR operations, attendance discipline, and leadership alignment during growth.',
+    role: 'HR leadership',
+    year: '2025–2026',
+    tone: 'olive',
+    visual: '/work/aerowalk.png',
+    pills: ['Workforce planning', 'Plant HR', 'Attendance', 'Leadership'],
+    scope:
+      'Aerowalk International India, a footwear manufacturer in Surat. HR leadership covered statutory practice, HRIS, workforce planning, and day-to-day operations across plant and office teams.',
+    built: [
+      'Workforce planning aligned to plant and office needs as the company grew.',
+      'Attendance discipline tied to the employee record.',
+      'HR operations covering hiring, statutory practice, and employee queries.',
+      'Leadership alignment on people decisions across factory and corporate teams.',
+    ],
+    outcome:
+      'Plant and office HR ran on one operating rhythm: planned headcount, recorded attendance, and managers working from the same people decisions.',
+  },
+  {
+    id: 'payroll',
+    index: '07',
+    tab: 'Project 07',
+    category: 'Heaven Green Energy & Qbits Energy · Surat',
+    title: 'Employee Master Data & Payroll Portal Governance',
+    summary:
+      'Centralised employee master data, payroll reconciliation controls, and HR policy governance across HGEL and Qbits Energy.',
+    role: 'HR Manager',
+    year: 'Surat',
+    tone: 'warm',
+    visual: '/work/payroll.png',
+    pills: ['Master sheet', 'Attendance', 'Salary register', 'HR Portal', 'Odoo ERP'],
+    scope:
+      'Monthly payroll for Heaven Green Energy Ltd and Qbits Energy in Surat, run through Odoo ERP and the HR Portal.',
+    built: [
+      'Attendance reconciled against the Master Employee Sheet before the salary register is closed.',
+      'The monthly salary register closed on one employee master.',
+      'Odoo ERP holding the payroll close.',
+      'The HR Portal carrying the same employee record used for policy and operations.',
+    ],
+    outcome:
+      'Attendance, the salary register, the master sheet, and the HR Portal sit on one employee record for the monthly close.',
+  },
+  {
+    id: 'enterprise',
+    index: '08',
+    tab: 'Project 08',
+    category: 'SARINE & Tech Mahindra · 2013–2019',
+    title: 'Enterprise & Precision-Tech HR Operations',
+    summary:
+      'HR operations, onboarding, employee relations, attendance and payroll coordination, and statutory compliance across technology and engineering teams.',
+    role: 'HR operations',
+    year: '2013–2019',
+    tone: 'deep',
+    visual: '/work/enterprise.png',
+    pills: ['Onboarding', 'Employee relations', 'Attendance', 'Payroll', 'PF / ESIC'],
+    scope:
+      'Tech Mahindra from November 2013 to December 2017, then SARINE from January 2018 to November 2019. The work covered HR operations for technology and precision-engineering teams.',
+    built: [
+      'Onboarding and employee records kept in order for new joiners.',
+      'Day-to-day employee relations and first-line queries from staff and managers.',
+      'Attendance and payroll inputs coordinated with operations.',
+      'Statutory compliance support, including PF and ESIC records. At SARINE this also covered job analysis, competency mapping, training needs, and performance monitoring.',
+    ],
+    outcome:
+      'Joiners, attendance, payroll inputs, employee relations, and statutory records were handled as regular HR operations rather than ad-hoc follow-up.',
   },
 ]
 
