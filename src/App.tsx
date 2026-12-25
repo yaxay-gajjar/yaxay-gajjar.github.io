@@ -1,628 +1,744 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   advisory,
-  career,
   cases,
   contacts,
   currentRoles,
   education,
-  moods,
+  heroStats,
+  metrics,
+  navLinks,
   organisations,
-  processSteps,
+  priorRoles,
   profile,
-  proof,
-  verticals,
-  type MoodId,
+  resumeHref,
+  resumeName,
+  sectionIds,
+  sectionLabels,
+  type CaseStudy,
 } from './data'
-import {
-  AboutIcon,
-  AdvisoryIcon,
-  CloseIcon,
-  ContactIcon,
-  ProcessIcon,
-  WorkIcon,
-} from './icons'
+import { CaseVisual } from './visuals'
 
-type PanelId = 'work' | 'process' | 'about' | 'advisory' | 'contact' | null
-
-const resumeHref = '/Yaxay-Gajjar-CHRO-Resume.pdf'
-const resumeName = 'Yaxay-Gajjar-CHRO-Resume.pdf'
-
-async function copyText(value: string) {
-  try {
-    await navigator.clipboard.writeText(value)
-    return true
-  } catch {
-    const area = document.createElement('textarea')
-    area.value = value
-    document.body.appendChild(area)
-    area.select()
-    const ok = document.execCommand('copy')
-    area.remove()
-    return ok
-  }
-}
-
-function CaseCard({
-  item,
-  onOpen,
-}: {
-  item: (typeof cases)[number]
-  onOpen: (id: string) => void
-}) {
+function ArrowIcon() {
   return (
-    <button type="button" className="device-card" onClick={() => onOpen(item.id)}>
-      <div className="device-bar">
-        <i />
-        <i />
-        <i />
-        <span>{item.org}</span>
-      </div>
-      <div className="device-body">
-        <small>Case study</small>
-        <h3>{item.title}</h3>
-        <p>{item.problem}</p>
-        <div className="tag-row">
-          {item.tags.map((tag) => (
-            <span className="tag" key={tag}>
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    </button>
+    <svg className="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }
 
-function PanelShell({
-  open,
-  paper,
-  labelledBy,
-  onClose,
-  children,
-  wide,
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduced(media.matches)
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+  return reduced
+}
+
+function HeroCanvas({ reduced }: { reduced: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const context = canvas.getContext('2d')
+    if (!context) return
+
+    let frame = 0
+    let width = 0
+    let height = 0
+    const particles = Array.from({ length: 48 }, (_, index) => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.4 + (index % 5) * 0.18,
+      s: 0.00015 + (index % 7) * 0.00004,
+    }))
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2)
+      width = canvas.clientWidth
+      height = canvas.clientHeight
+      canvas.width = Math.floor(width * ratio)
+      canvas.height = Math.floor(height * ratio)
+      context.setTransform(ratio, 0, 0, ratio, 0, 0)
+    }
+
+    const draw = (time: number) => {
+      context.clearRect(0, 0, width, height)
+      const glow = context.createRadialGradient(width * 0.78, height * 0.42, 20, width * 0.78, height * 0.42, width * 0.42)
+      glow.addColorStop(0, 'rgba(255,152,0,0.16)')
+      glow.addColorStop(1, 'rgba(0,0,0,0)')
+      context.fillStyle = glow
+      context.fillRect(0, 0, width, height)
+
+      context.strokeStyle = 'rgba(255,179,77,0.07)'
+      context.lineWidth = 1
+      for (let i = 0; i < 7; i += 1) {
+        context.beginPath()
+        const offset = reduced ? i * 28 : i * 28 + Math.sin(time / 2400 + i) * 10
+        for (let x = 0; x <= width; x += 16) {
+          const y = height * 0.62 + Math.sin(x / 90 + i) * 18 + offset
+          if (x === 0) context.moveTo(x, y)
+          else context.lineTo(x, y)
+        }
+        context.stroke()
+      }
+
+      particles.forEach((particle) => {
+        if (!reduced) particle.y = (particle.y + particle.s) % 1
+        context.fillStyle = 'rgba(255,208,145,0.28)'
+        context.beginPath()
+        context.arc(particle.x * width, particle.y * height, particle.r, 0, Math.PI * 2)
+        context.fill()
+      })
+
+      if (!reduced) frame = requestAnimationFrame(draw)
+    }
+
+    resize()
+    draw(0)
+    window.addEventListener('resize', resize)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', resize)
+    }
+  }, [reduced])
+
+  return <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />
+}
+
+function CountUp({
+  target,
+  suffix,
+  reduced,
 }: {
-  open: boolean
-  paper?: boolean
-  labelledBy: string
-  onClose: () => void
-  children: ReactNode
-  wide?: boolean
+  target: number
+  suffix: string
+  reduced: boolean
 }) {
-  const startY = useRef<number | null>(null)
+  const ref = useRef<HTMLSpanElement>(null)
+  const [value, setValue] = useState(0)
+  const shown = reduced ? target : value
+
+  useEffect(() => {
+    if (reduced) return
+    const node = ref.current
+    if (!node) return
+    let frame = 0
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return
+        observer.disconnect()
+        const start = performance.now()
+        const duration = 1100
+        const tick = (now: number) => {
+          const progress = Math.min(1, (now - start) / duration)
+          const eased = 1 - (1 - progress) ** 3
+          setValue(Math.round(target * eased))
+          if (progress < 1) frame = requestAnimationFrame(tick)
+        }
+        frame = requestAnimationFrame(tick)
+      },
+      { threshold: 0.4 },
+    )
+    observer.observe(node)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [reduced, target])
 
   return (
-    <article
-      className={`panel${paper ? ' paper' : ''}${wide ? ' compare' : ''}${open ? ' on' : ''}`}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={labelledBy}
-      aria-hidden={!open}
-      onTouchStart={(event) => {
-        startY.current = event.touches[0]?.clientY ?? null
-      }}
-      onTouchEnd={(event) => {
-        if (startY.current == null) return
-        const end = event.changedTouches[0]?.clientY ?? startY.current
-        if (end - startY.current > 80) onClose()
-        startY.current = null
-      }}
-    >
-      <div className="drag-handle" aria-hidden="true" />
-      {children}
-    </article>
+    <span ref={ref}>
+      {shown}
+      {suffix}
+    </span>
+  )
+}
+
+function CaseModal({
+  item,
+  onClose,
+}: {
+  item: CaseStudy
+  onClose: () => void
+}) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    closeRef.current?.focus()
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [onClose])
+
+  return (
+    <div className="modal-root" role="presentation" onClick={onClose}>
+      <article
+        className="case-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-modal-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <header className="case-modal-head">
+          <p className="eyebrow">
+            <i />
+            {item.tab}
+          </p>
+          <button ref={closeRef} type="button" className="modal-close" onClick={onClose}>
+            Close
+          </button>
+        </header>
+        <h2 id="case-modal-title">{item.title}</h2>
+        <p className="case-modal-meta">
+          {item.role} · {item.year}
+        </p>
+        <div className="case-modal-grid">
+          <section>
+            <h3>Scope</h3>
+            <p>{item.scope}</p>
+          </section>
+          <section>
+            <h3>What was built</h3>
+            <ul>
+              {item.built.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
+          <section>
+            <h3>Outcome</h3>
+            <p>{item.outcome}</p>
+          </section>
+        </div>
+      </article>
+    </div>
   )
 }
 
 export default function App() {
-  const [panel, setPanel] = useState<PanelId>(null)
-  const [caseId, setCaseId] = useState<string | null>(null)
-  const [step, setStep] = useState(0)
-  const [moodIndex, setMoodIndex] = useState(0)
-  const [copied, setCopied] = useState<string | null>(null)
-  const mood = moods[moodIndex]
-  const selectedCase = useMemo(() => cases.find((item) => item.id === caseId) ?? null, [caseId])
+  const reduced = usePrefersReducedMotion()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState<(typeof sectionIds)[number]>('home')
+  const [openCase, setOpenCase] = useState<string | null>(null)
+  const portraitRef = useRef<HTMLDivElement>(null)
+  const selectedCase = useMemo(() => cases.find((item) => item.id === openCase) ?? null, [openCase])
 
   useEffect(() => {
-    const fine = window.matchMedia('(pointer: fine)').matches
-    if (!fine) return
-    let frame = 0
-    let targetX = window.innerWidth * 0.72
-    let targetY = window.innerHeight * 0.28
-    let currentX = targetX
-    let currentY = targetY
-
-    const tick = () => {
-      currentX += (targetX - currentX) * 0.08
-      currentY += (targetY - currentY) * 0.08
-      document.documentElement.style.setProperty('--spot-x', `${currentX}px`)
-      document.documentElement.style.setProperty('--spot-y', `${currentY}px`)
-      frame = requestAnimationFrame(tick)
-    }
-
-    const onMove = (event: PointerEvent) => {
-      targetX = event.clientX
-      targetY = event.clientY
-    }
-
-    frame = requestAnimationFrame(tick)
-    window.addEventListener('pointermove', onMove)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('pointermove', onMove)
-    }
+    const nodes = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((node): node is HTMLElement => Boolean(node))
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible?.target.id) setActiveSection(visible.target.id as (typeof sectionIds)[number])
+      },
+      { rootMargin: '-35% 0px -45% 0px', threshold: [0.15, 0.35, 0.6] },
+    )
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = panel ? 'hidden' : ''
+    const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]')
+    if (reduced) {
+      reveals.forEach((node) => node.classList.add('is-visible'))
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.16 },
+    )
+    reveals.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [reduced])
+
+  useEffect(() => {
+    const onMove = (event: PointerEvent) => {
+      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-light]')
+      document.querySelectorAll<HTMLElement>('[data-light]').forEach((card) => {
+        if (card !== target) card.style.setProperty('--light-opacity', '0')
+      })
+      if (!target) return
+      const box = target.getBoundingClientRect()
+      target.style.setProperty('--light-x', `${event.clientX - box.left}px`)
+      target.style.setProperty('--light-y', `${event.clientY - box.top}px`)
+      target.style.setProperty('--light-opacity', '1')
+    }
+    window.addEventListener('pointermove', onMove)
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [])
+
+  useEffect(() => {
+    if (reduced) return
+    const node = portraitRef.current
+    if (!node) return
+    const fine = window.matchMedia('(pointer: fine)').matches
+    if (!fine) return
+    const onMove = (event: PointerEvent) => {
+      const box = node.getBoundingClientRect()
+      const x = ((event.clientX - box.left) / box.width - 0.5) * 10
+      const y = ((event.clientY - box.top) / box.height - 0.5) * 8
+      node.style.setProperty('--portrait-x', `${x}px`)
+      node.style.setProperty('--portrait-y', `${y}px`)
+    }
+    const onLeave = () => {
+      node.style.setProperty('--portrait-x', '0px')
+      node.style.setProperty('--portrait-y', '0px')
+    }
+    window.addEventListener('pointermove', onMove)
+    node.addEventListener('pointerleave', onLeave)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      node.removeEventListener('pointerleave', onLeave)
+    }
+  }, [reduced])
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setPanel(null)
-        setCaseId(null)
-      }
-      if (panel === 'process') {
-        if (event.key === 'ArrowRight') setStep((value) => Math.min(4, value + 1))
-        if (event.key === 'ArrowLeft') setStep((value) => Math.max(0, value - 1))
-      }
+      if (event.key === 'Escape') setMenuOpen(false)
     }
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = ''
       window.removeEventListener('keydown', onKey)
     }
-  }, [panel])
+  }, [menuOpen])
 
-  const openPanel = (id: PanelId) => {
-    setPanel(id)
-    if (id !== 'work') setCaseId(null)
-  }
-
-  const closePanel = () => {
-    setPanel(null)
-    setCaseId(null)
-  }
-
-  const cycleMood = () => setMoodIndex((value) => (value + 1) % moods.length)
-
-  const handleCopy = async (label: string, value: string) => {
-    const ok = await copyText(value)
-    if (ok) {
-      setCopied(label)
-      window.setTimeout(() => setCopied(null), 1600)
-    }
-  }
-
-  const scrollToWork = () => {
-    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  const closeMenu = () => setMenuOpen(false)
 
   return (
-    <div className="app" data-mood={mood.id as MoodId}>
-      <div className="spot" aria-hidden="true" />
+    <div className="site">
+      <a className="skip-link" href="#home">
+        Skip to content
+      </a>
 
-      <header className="topbar">
-        <a className="brand" href="#top" aria-label="Yaxay Gajjar home">
-          YAXAY<i />
+      <nav className="rail" aria-label="Site">
+        <a className="monogram" href="#home" aria-label="Yaxay Gajjar home">
+          YG
         </a>
-        <div className="top-actions">
-          <span className="pill light-hint">Move the pointer · {mood.label}</span>
-          <button type="button" className="pill" onClick={cycleMood}>
-            {mood.label}
-          </button>
-          <a className="pill resume-pill" href={resumeHref} download={resumeName}>
-            Download PDF Resume
-          </a>
-        </div>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={() => setMenuOpen((value) => !value)}
+        >
+          <span className="menu-lines" aria-hidden="true">
+            <i />
+            <i />
+          </span>
+          <span>Menu</span>
+        </button>
+        <span className="rail-section">{sectionLabels[activeSection]}</span>
+      </nav>
+
+      <header className="mobile-bar">
+        <a className="monogram" href="#home" aria-label="Yaxay Gajjar home">
+          YG
+        </a>
+        <button
+          type="button"
+          className="menu-toggle mobile-menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={() => setMenuOpen((value) => !value)}
+        >
+          <span className="menu-lines" aria-hidden="true">
+            <i />
+            <i />
+          </span>
+          <span>Menu</span>
+        </button>
       </header>
 
-      <main id="top">
-        <section className="hero">
-          <div className="hero-copy">
-            <p className="kicker">
-              <b />
-              Group CHRO · PeopleAxis Advisory · {profile.location}
-            </p>
-            <h1>
-              Building HR systems that <em>scale</em> multi-company groups.
-            </h1>
-            <p className="hero-lead">{profile.lead}</p>
-            <div className="hero-actions">
-              <button type="button" className="cta" onClick={scrollToWork}>
-                View my work
-              </button>
-              <button type="button" className="cta-ghost" onClick={() => openPanel('contact')}>
-                Contact
-              </button>
+      <div
+        id="site-menu"
+        className={`menu-overlay${menuOpen ? ' is-open' : ''}`}
+        hidden={!menuOpen}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+      >
+        <div className="menu-inner">
+          <div className="menu-top">
+            <a className="monogram" href="#home" onClick={closeMenu} aria-label="Yaxay Gajjar home">
+              YG
+            </a>
+            <button type="button" className="menu-close" onClick={closeMenu}>
+              Close
+            </button>
+          </div>
+          <div className="menu-layout">
+            <div className="menu-intro">
+              <p className="eyebrow">
+                <i />
+                GROUP CHRO
+              </p>
+              <h2>
+                HR systems for <span>multi-company groups</span> in Gujarat and Maharashtra.
+              </h2>
+              <p>
+                Group CHRO at AtomSource Industries and founder of PeopleAxis Advisory. Direct contact for group HR
+                or advisory work.
+              </p>
+              <a href={`mailto:${contacts.chroEmail}`}>{contacts.chroEmail}</a>
+              <a href={contacts.chroPhoneHref}>{contacts.chroPhone}</a>
             </div>
-            <div className="proof-row">
-              {proof.map((item) => (
-                <div className="proof" key={item.label}>
-                  <strong>{item.value}</strong>
-                  <span>{item.label}</span>
-                </div>
+            <div className="menu-links">
+              {navLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  {...('external' in link && link.external
+                    ? { target: link.id === 'linkedin' ? '_blank' : undefined, rel: 'noreferrer' }
+                    : {})}
+                  onClick={closeMenu}
+                >
+                  <span>{link.number}</span>
+                  {link.label}
+                  <ArrowIcon />
+                </a>
               ))}
             </div>
           </div>
-          <div className="portrait-wrap">
-            <div className="portrait-glow" />
-            <img src="/yaxay-gajjar.png" alt="Portrait of Yaxay Gajjar" width={800} height={800} />
+        </div>
+      </div>
+
+      <main>
+        <section className="hero" id="home">
+          <HeroCanvas reduced={reduced} />
+          <p className="wordmark" aria-hidden="true">
+            YAXAY GAJJAR
+          </p>
+          <div className="shell hero-grid">
+            <div className="hero-copy">
+              <p className="eyebrow">
+                <b />
+                {profile.eyebrow}
+              </p>
+              <h1>
+                {profile.headline.map((line, index) => (
+                  <span key={line} className={index === 2 ? 'accent' : undefined}>
+                    {line}
+                  </span>
+                ))}
+              </h1>
+              <p className="hero-intro">{profile.intro}</p>
+              <div className="hero-stats">
+                {heroStats.map((stat) => (
+                  <div key={stat.label}>
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="hero-actions">
+                <a className="btn btn-fill" href="#signature-work">
+                  View Work
+                  <ArrowIcon />
+                </a>
+                <a className="btn btn-line" href={resumeHref} download={resumeName}>
+                  Download Resume
+                  <ArrowIcon />
+                </a>
+              </div>
+            </div>
+            <div className="portrait-stage" ref={portraitRef}>
+              <div className="portrait-rim" />
+              <img src="/yaxay-gajjar.png" alt="Portrait of Yaxay Gajjar" width={800} height={800} />
+            </div>
+          </div>
+          <a className="scroll-cue" href="#impact">
+            scroll
+          </a>
+        </section>
+
+        <section className="section" id="impact">
+          <div className="shell">
+            <header className="section-head" data-reveal>
+              <p className="eyebrow">
+                <i />
+                IMPACT
+              </p>
+              <h2>From single-site teams to multi-vertical groups.</h2>
+            </header>
+            <ul className="metric-row" data-reveal>
+              {metrics.map((metric) => (
+                <li key={metric.label} data-light>
+                  <strong>
+                    <CountUp target={metric.target} suffix={metric.suffix} reduced={reduced} />
+                  </strong>
+                  <span>{metric.label}</span>
+                  {metric.note ? <small>{metric.note}</small> : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="marquee-block" data-reveal>
+            <p className="eyebrow marquee-label">
+              <i />
+              ORGANISATIONS SERVED
+            </p>
+            <div className="marquee" aria-label="Organisations served">
+              <div className="marquee-track">
+                {[0, 1].map((copy) => (
+                  <div className="marquee-group" key={copy} aria-hidden={copy === 1}>
+                    {organisations.map((name) => (
+                      <span key={`${copy}-${name}`}>{name}</span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="below" id="work">
-          <div className="section-head">
-            <h2>
-              Selected <span className="serif">work</span>
-            </h2>
-            <p>Four operating systems a group can inspect: joining, payroll, hiring, and statutory control.</p>
+        <section className="section work-section" id="signature-work">
+          <div className="shell">
+            <header className="section-head" data-reveal>
+              <p className="eyebrow">
+                <i />
+                SELECTED WORK
+              </p>
+              <h2>Systems built for scale and compliance.</h2>
+            </header>
+            <div className="work-stack">
+              {cases.map((item, index) => (
+                <article
+                  className={`stack-card stack-card--${item.tone}`}
+                  key={item.id}
+                  style={{ ['--stack-index' as string]: index }}
+                >
+                  <div className="stack-panel" data-light>
+                    <span className="stack-tab">{item.tab}</span>
+                    <span className="stack-number" aria-hidden="true">
+                      {item.index}
+                    </span>
+                    <div className="stack-copy">
+                      <p className="stack-category">{item.category}</p>
+                      <h3>{item.title}</h3>
+                      <p>{item.summary}</p>
+                      <p className="stack-role">
+                        {item.role}
+                        <span> / </span>
+                        {item.year}
+                      </p>
+                      <button type="button" className="btn btn-fill" onClick={() => setOpenCase(item.id)}>
+                        View Case Study
+                        <ArrowIcon />
+                      </button>
+                    </div>
+                    <div className="stack-art">
+                      <CaseVisual id={item.id} title={`${item.title} system view`} />
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
+        </section>
 
-          <div className="case-grid">
-            {cases.map((item) => (
-              <CaseCard
-                key={item.id}
-                item={item}
-                onOpen={(id) => {
-                  setCaseId(id)
-                  setPanel('work')
-                }}
-              />
-            ))}
-          </div>
-
-          <div className="carousel" aria-label="Case studies">
-            {cases.map((item) => (
-              <CaseCard
-                key={item.id}
-                item={item}
-                onOpen={(id) => {
-                  setCaseId(id)
-                  setPanel('work')
-                }}
-              />
-            ))}
-          </div>
-
-          <div className="section-head" style={{ marginTop: 36 }}>
-            <h2>
-              Five <span className="serif">verticals</span>
-            </h2>
-            <p>AtomSource Industries runs HR across five group companies from Surat.</p>
-          </div>
-          <div className="verticals">
-            {verticals.map((item) => (
-              <div className="vertical" key={item.code}>
-                <b>{item.code}</b>
-                <span>{item.name}</span>
+        <section className="section" id="advisory">
+          <div className="shell">
+            <header className="section-head split-head" data-reveal>
+              <div>
+                <p className="eyebrow">
+                  <i />
+                  {advisory.eyebrow}
+                </p>
+                <h2>{advisory.heading}</h2>
               </div>
-            ))}
+              <p>{advisory.intro}</p>
+            </header>
+            <div className="advisory-grid">
+              {advisory.services.map((service) => (
+                <article key={service.number} data-reveal data-light>
+                  <span>{service.number}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                  <a href={service.href}>
+                    {service.label}
+                    <ArrowIcon />
+                  </a>
+                </article>
+              ))}
+            </div>
+            <p className="advisory-cta" data-reveal>
+              Advisory enquiries:{' '}
+              <a href={`mailto:${contacts.advisoryEmail}`}>{contacts.advisoryEmail}</a>
+              {' · '}
+              <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
+                WhatsApp {contacts.advisoryPhone}
+              </a>
+            </p>
           </div>
+        </section>
 
-          <div className="entry-grid">
-            <button type="button" className="entry" onClick={() => openPanel('process')}>
-              <h3>How I work</h3>
-              <p>A five-step CHRO operating process: diagnose, design, implement, operate, govern.</p>
-            </button>
-            <button type="button" className="entry" onClick={() => openPanel('about')}>
-              <h3>About</h3>
-              <p>Current roles, career timeline, organisations served, and education.</p>
-            </button>
-            <button type="button" className="entry" onClick={() => openPanel('advisory')}>
-              <h3>PeopleAxis Advisory</h3>
-              <p>Independent HR advisory for manufacturing units, MSMEs, and growing organisations.</p>
-            </button>
+        <section className="section" id="journey">
+          <div className="shell">
+            <header className="section-head" data-reveal>
+              <p className="eyebrow">
+                <i />
+                JOURNEY
+              </p>
+              <h2>Current roles, prior leadership, and education.</h2>
+            </header>
+
+            <div className="journey-block" data-reveal>
+              <h3>Current Roles</h3>
+              <ol className="timeline">
+                {currentRoles.map((role) => (
+                  <li key={role.role + role.org}>
+                    <p className="timeline-period">{role.period}</p>
+                    <div>
+                      <h4>
+                        {role.role} — {role.org}
+                      </h4>
+                      <p className="timeline-detail">{role.detail}</p>
+                      <ul>
+                        {role.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="journey-block" data-reveal>
+              <h3>Prior Leadership</h3>
+              <ol className="timeline">
+                {priorRoles.map((role) => (
+                  <li key={role.role + role.org + role.period}>
+                    <p className="timeline-period">{role.period}</p>
+                    <div>
+                      <h4>
+                        {role.role} — {role.org}
+                      </h4>
+                      <p className="timeline-detail">{role.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="journey-block" data-reveal>
+              <h3>Education</h3>
+              <ul className="education-list">
+                {education.map((item) => (
+                  <li key={item.credential}>
+                    <strong>{item.credential}</strong>
+                    <span>{item.school}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <a className="btn btn-fill" href={resumeHref} download={resumeName}>
+              Download PDF Resume
+              <ArrowIcon />
+            </a>
+          </div>
+        </section>
+
+        <section className="contact-section" id="contact">
+          <div className="contact-glow" aria-hidden="true" />
+          <div className="shell">
+            <header className="section-head" data-reveal>
+              <p className="eyebrow">
+                <i />
+                CONTACT
+              </p>
+              <h2>Let&apos;s build what&apos;s next.</h2>
+            </header>
+            <div className="contact-grid" data-reveal>
+              <article data-light>
+                <p className="eyebrow">
+                  <i />
+                  GROUP CHRO OFFICE
+                </p>
+                <h3>AtomSource Industries</h3>
+                <a href={`mailto:${contacts.chroEmail}`}>{contacts.chroEmail}</a>
+                <a href={contacts.chroPhoneHref}>{contacts.chroPhone}</a>
+              </article>
+              <article data-light>
+                <p className="eyebrow">
+                  <i />
+                  PEOPLEAXIS ADVISORY
+                </p>
+                <h3>Independent HR advisory</h3>
+                <a href={`mailto:${contacts.advisoryEmail}`}>{contacts.advisoryEmail}</a>
+                <a href={contacts.advisoryPhoneHref}>{contacts.advisoryPhone}</a>
+                <a href={contacts.whatsapp} target="_blank" rel="noreferrer">
+                  Direct WhatsApp
+                </a>
+              </article>
+            </div>
+            <p className="response-note">Typically responds within 1–2 business days.</p>
+            <div className="hero-actions">
+              <a className="btn btn-fill" href={`mailto:${contacts.chroEmail}`}>
+                Start a Conversation
+                <ArrowIcon />
+              </a>
+              <a className="btn btn-line" href={resumeHref} download={resumeName}>
+                Download Resume
+                <ArrowIcon />
+              </a>
+            </div>
           </div>
         </section>
       </main>
 
-      <nav className="dock" aria-label="Main">
-        <button type="button" className={panel === 'work' ? 'on' : ''} onClick={() => openPanel('work')}>
-          <WorkIcon />
-          <span>Work</span>
-        </button>
-        <button type="button" className={panel === 'process' ? 'on' : ''} onClick={() => openPanel('process')}>
-          <ProcessIcon />
-          <span>How I Work</span>
-        </button>
-        <button type="button" className={panel === 'about' ? 'on' : ''} onClick={() => openPanel('about')}>
-          <AboutIcon />
-          <span>About</span>
-        </button>
-        <button type="button" className={panel === 'advisory' ? 'on' : ''} onClick={() => openPanel('advisory')}>
-          <AdvisoryIcon />
-          <span>Advisory</span>
-        </button>
-        <button type="button" className="contact-btn" onClick={() => openPanel('contact')}>
-          <ContactIcon />
-          <span>Contact</span>
-        </button>
-      </nav>
+      <footer className="site-footer">
+        <div className="shell footer-nav">
+          <a className="monogram" href="#home" aria-label="Yaxay Gajjar home">
+            YG
+          </a>
+          <p>Group CHRO · AtomSource Industries</p>
+          <nav aria-label="Footer">
+            <a href="#impact">Impact</a>
+            <a href="#signature-work">Work</a>
+            <a href="#advisory">Advisory</a>
+            <a href="#journey">Journey</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div className="footer-social">
+            <a href={contacts.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a href={contacts.peopleAxisLinkedin} target="_blank" rel="noreferrer">
+              PeopleAxis LinkedIn
+            </a>
+          </div>
+        </div>
+        <div className="shell footer-base">© 2026 Yaxay Gajjar · Surat, Gujarat, India</div>
+      </footer>
 
-      <div className={`veil${panel ? ' on' : ''}`} onClick={closePanel} />
-
-      <PanelShell open={panel === 'work'} labelledBy="work-title" onClose={closePanel}>
-        <div className="panel-head">
-          <h2 id="work-title">Work</h2>
-          <button type="button" className="close" aria-label="Close" onClick={closePanel}>
-            <CloseIcon />
-          </button>
-        </div>
-        <div className="panel-body">
-          {selectedCase ? (
-            <div className="case-detail">
-              <button type="button" className="back-link" onClick={() => setCaseId(null)}>
-                All case studies
-              </button>
-              <p className="muted">{selectedCase.org}</p>
-              <h3>{selectedCase.title}</h3>
-              <p className="muted">{selectedCase.problem}</p>
-              <p className="muted" style={{ marginTop: 12 }}>
-                {selectedCase.outcome}
-              </p>
-              <div className="stage-list">
-                {selectedCase.stages.map((stage) => (
-                  <div className="stage" key={stage.step}>
-                    <b>{stage.step}</b>
-                    <div>
-                      <h4>{stage.title}</h4>
-                      <p>{stage.detail}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <>
-              <p className="muted">Case studies and the five AtomSource verticals.</p>
-              <div className="verticals" style={{ marginTop: 16 }}>
-                {verticals.map((item) => (
-                  <div className="vertical" key={item.code}>
-                    <b>{item.code}</b>
-                    <span>{item.name}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="case-grid" style={{ marginTop: 8 }}>
-                {cases.map((item) => (
-                  <CaseCard key={item.id} item={item} onOpen={setCaseId} />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-      </PanelShell>
-
-      <PanelShell open={panel === 'process'} paper labelledBy="process-title" onClose={closePanel}>
-        <div className="panel-head">
-          <h2 id="process-title">How I work</h2>
-          <button type="button" className="close" aria-label="Close" onClick={closePanel}>
-            <CloseIcon />
-          </button>
-        </div>
-        <div className="panel-body">
-          <p className="muted">A five-step CHRO operating process. The same sequence is used in group HR and in advisory work.</p>
-          <div className="steps" role="tablist" aria-label="Process steps">
-            {processSteps.map((item, index) => (
-              <button
-                key={item.step}
-                type="button"
-                role="tab"
-                aria-selected={step === index}
-                className={step === index ? 'on' : ''}
-                onClick={() => setStep(index)}
-              >
-                {item.title}
-              </button>
-            ))}
-          </div>
-          <div className="step-copy">
-            <p className="muted">{processSteps[step].step}</p>
-            <h3>{processSteps[step].title}</h3>
-            <p className="muted">{processSteps[step].text}</p>
-            <p className="muted" style={{ marginTop: 12 }}>
-              {processSteps[step].detail}
-            </p>
-          </div>
-          <div className="step-nav">
-            <button type="button" onClick={() => setStep((value) => Math.max(0, value - 1))} disabled={step === 0}>
-              Previous
-            </button>
-            <button
-              type="button"
-              className="primary"
-              onClick={() => setStep((value) => Math.min(4, value + 1))}
-              disabled={step === 4}
-            >
-              Next
-            </button>
-          </div>
-        </div>
-      </PanelShell>
-
-      <PanelShell open={panel === 'about'} labelledBy="about-title" onClose={closePanel}>
-        <div className="panel-head">
-          <h2 id="about-title">About</h2>
-          <button type="button" className="close" aria-label="Close" onClick={closePanel}>
-            <CloseIcon />
-          </button>
-        </div>
-        <div className="panel-body">
-          <div className="about-grid">
-            <div className="card">
-              <h3>{profile.legalName}</h3>
-              <p>
-                {profile.location} · {profile.region}
-              </p>
-              <p style={{ marginTop: 10 }}>{profile.summary}</p>
-              <p style={{ marginTop: 10 }}>{profile.specialism}</p>
-              <div className="contact-actions">
-                <a className="primary" href={resumeHref} download={resumeName}>
-                  Download PDF Resume
-                </a>
-              </div>
-            </div>
-            <div className="card">
-              <h3>Current roles</h3>
-              {currentRoles.map((role) => (
-                <div key={role.org} style={{ marginTop: 12 }}>
-                  <strong>
-                    {role.role}, {role.org}
-                  </strong>
-                  <p>
-                    {role.period} · {role.location}
-                  </p>
-                  <ul>
-                    {role.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="card" style={{ marginTop: 14 }}>
-            <h3>Career timeline</h3>
-            <div className="timeline">
-              {career.map((item) => (
-                <div className="time-item" key={`${item.period}-${item.role}-${item.org}`}>
-                  <time>{item.period}</time>
-                  <div>
-                    <strong>
-                      {item.role} — {item.org}
-                    </strong>
-                    <span>{item.note}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="about-grid" style={{ marginTop: 14 }}>
-            <div className="card">
-              <h3>Organisations served</h3>
-              <div className="orgs">
-                {organisations.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </div>
-            </div>
-            <div className="card">
-              <h3>Education</h3>
-              <div className="edu">
-                {education.map((item) => (
-                  <span key={item.credential}>
-                    {item.credential} — {item.school}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </PanelShell>
-
-      <PanelShell open={panel === 'advisory'} labelledBy="advisory-title" onClose={closePanel}>
-        <div className="panel-head">
-          <h2 id="advisory-title">PeopleAxis Advisory</h2>
-          <button type="button" className="close" aria-label="Close" onClick={closePanel}>
-            <CloseIcon />
-          </button>
-        </div>
-        <div className="panel-body">
-          <p className="muted">{advisory.tagline}</p>
-          <p className="muted" style={{ marginTop: 10 }}>
-            {advisory.overview}
-          </p>
-          <p className="muted" style={{ marginTop: 10 }}>
-            {advisory.approach}
-          </p>
-          <h3 style={{ margin: '22px 0 10px', letterSpacing: '-0.03em' }}>Who it is for</h3>
-          <div className="advisory-grid">
-            {advisory.who.map((item) => (
-              <div className="card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-          <h3 style={{ margin: '22px 0 10px', letterSpacing: '-0.03em' }}>Services</h3>
-          <div className="advisory-grid">
-            {advisory.services.map((item) => (
-              <div className="card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-          <h3 style={{ margin: '22px 0 10px', letterSpacing: '-0.03em' }}>Engagement models</h3>
-          <div className="advisory-grid">
-            {advisory.engagements.map((item) => (
-              <div className="card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </PanelShell>
-
-      <PanelShell open={panel === 'contact'} labelledBy="contact-title" onClose={closePanel}>
-        <div className="panel-head">
-          <h2 id="contact-title">Contact</h2>
-          <button type="button" className="close" aria-label="Close" onClick={closePanel}>
-            <CloseIcon />
-          </button>
-        </div>
-        <div className="panel-body">
-          <p className="muted">Two paths: group HR at AtomSource, or advisory through PeopleAxis.</p>
-          <div className="contact-grid" style={{ marginTop: 16 }}>
-            <div className="card contact-card">
-              <h3>Corporate · AtomSource</h3>
-              <p>Group CHRO, AtomSource Industries</p>
-              <p>{contacts.chroEmail}</p>
-              <p>{contacts.chroPhone}</p>
-              <div className="contact-actions">
-                <button type="button" className="copy-btn" onClick={() => handleCopy('chro', contacts.chroEmail)}>
-                  {copied === 'chro' ? 'Copied' : 'Copy email'}
-                </button>
-                <a className="mail" href={`mailto:${contacts.chroEmail}`}>
-                  Write
-                </a>
-                <a className="mail" href={contacts.chroPhoneHref}>
-                  Call
-                </a>
-              </div>
-            </div>
-            <div className="card contact-card">
-              <h3>Advisory · PeopleAxis</h3>
-              <p>Founder, PeopleAxis Advisory</p>
-              <p>{contacts.advisoryEmail}</p>
-              <p>{contacts.advisoryPhone}</p>
-              <div className="contact-actions">
-                <button type="button" className="copy-btn" onClick={() => handleCopy('advisory', contacts.advisoryEmail)}>
-                  {copied === 'advisory' ? 'Copied' : 'Copy email'}
-                </button>
-                <a className="primary" href={contacts.whatsapp} target="_blank" rel="noreferrer">
-                  WhatsApp
-                </a>
-                <a className="mail" href={contacts.peopleAxisLinkedin} target="_blank" rel="noreferrer">
-                  LinkedIn
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="card" style={{ marginTop: 14 }}>
-            <h3>Personal LinkedIn</h3>
-            <p>Yaxay B. Gajjar</p>
-            <div className="contact-actions">
-              <a className="mail" href={contacts.linkedin} target="_blank" rel="noreferrer">
-                Open LinkedIn
-              </a>
-              <a className="primary" href={resumeHref} download={resumeName}>
-                Download PDF Resume
-              </a>
-            </div>
-          </div>
-        </div>
-      </PanelShell>
+      {selectedCase ? <CaseModal item={selectedCase} onClose={() => setOpenCase(null)} /> : null}
     </div>
   )
 }
