@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   advisory,
   boardroomMandates,
-  capabilities,
   cases,
   contacts,
   heroStats,
@@ -21,6 +20,8 @@ import {
 } from './data'
 import { QuickInquiry } from './inquiry'
 import { JourneySection } from './journey'
+import { PillarsSection } from './pillars'
+import { SectionName } from './section-name'
 import { WorkShowcase } from './visuals'
 
 function ArrowIcon() {
@@ -606,10 +607,7 @@ export default function App() {
           <div className="shell">
             <header className="section-head split-head" data-reveal>
               <div>
-                <p className="eyebrow">
-                  <i />
-                  {overview.eyebrow}
-                </p>
+                <SectionName>{overview.eyebrow}</SectionName>
                 <h2>{overview.heading}</h2>
               </div>
               <p>{overview.body}</p>
@@ -628,10 +626,7 @@ export default function App() {
         <section className="section" id="impact">
           <div className="shell">
             <header className="section-head" data-reveal>
-              <p className="eyebrow">
-                <i />
-                IMPACT
-              </p>
+              <SectionName>IMPACT</SectionName>
               <h2>From single-site teams to multi-vertical groups.</h2>
             </header>
             <ul className="metric-row" data-reveal>
@@ -647,10 +642,9 @@ export default function App() {
             </ul>
           </div>
           <div className="marquee-block" data-reveal>
-            <p className="eyebrow marquee-label">
-              <i />
-              ORGANISATIONS SERVED
-            </p>
+            <div className="marquee-label">
+              <SectionName>ORGANISATIONS SERVED</SectionName>
+            </div>
             <div className="marquee" aria-label="Organisations served">
               <div className="marquee-track">
                 {[0, 1].map((copy) => (
@@ -665,34 +659,12 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section" id="capabilities">
-          <div className="shell">
-            <header className="section-head" data-reveal>
-              <p className="eyebrow">
-                <i />
-                CHRO PILLARS
-              </p>
-              <h2>The operating work behind a multi-entity HR function.</h2>
-            </header>
-            <div className="capability-grid">
-              {capabilities.map((item) => (
-                <article key={item.number} data-reveal data-light>
-                  <span>{item.number}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <PillarsSection />
 
         <section className="section" id="mandate">
           <div className="shell">
             <header className="section-head" data-reveal>
-              <p className="eyebrow">
-                <i />
-                BOARDROOM MANDATE
-              </p>
+              <SectionName>BOARDROOM MANDATE</SectionName>
               <h2>The work Yaxay leads with CEOs and promoters.</h2>
             </header>
             <div className="mandate-grid">
@@ -710,10 +682,7 @@ export default function App() {
         <section className="section work-section" id="signature-work">
           <div className="shell">
             <header className="section-head" data-reveal>
-              <p className="eyebrow">
-                <i />
-                SELECTED WORK
-              </p>
+              <SectionName>SELECTED WORK</SectionName>
               <h2>Eight HR systems built for groups that have to run every month.</h2>
             </header>
             <div className="work-stack">
@@ -766,10 +735,7 @@ export default function App() {
           <div className="shell">
             <header className="section-head split-head advisory-head" data-reveal>
               <div>
-                <p className="eyebrow">
-                  <i />
-                  {advisory.eyebrow}
-                </p>
+                <SectionName>{advisory.eyebrow}</SectionName>
                 <h2>{advisory.heading}</h2>
               </div>
               <div className="advisory-intro">
@@ -820,10 +786,7 @@ export default function App() {
           <div className="shell">
             <header className="section-head split-head" data-reveal>
               <div>
-                <p className="eyebrow">
-                  <i />
-                  EXECUTIVE PERSPECTIVES
-                </p>
+                <SectionName>EXECUTIVE PERSPECTIVES</SectionName>
                 <h2>Notes from the operating side of HR.</h2>
               </div>
               <p>
@@ -855,10 +818,7 @@ export default function App() {
           <div className="contact-glow" aria-hidden="true" />
           <div className="shell">
             <header className="section-head" data-reveal>
-              <p className="eyebrow">
-                <i />
-                CONTACT
-              </p>
+              <SectionName>CONTACT</SectionName>
               <h2>Two tracks: board conversation, and company advisory.</h2>
             </header>
             <div className="contact-grid" data-reveal>

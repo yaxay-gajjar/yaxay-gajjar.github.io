@@ -7,6 +7,7 @@ import {
   resumeName,
   type CareerFilter,
 } from './data'
+import { SectionName } from './section-name'
 
 function ArrowIcon() {
   return (
@@ -35,10 +36,7 @@ export function JourneySection() {
     <section className="section journey-section" id="journey">
       <div className="shell">
         <header className="section-head journey-head" data-reveal>
-          <p className="eyebrow">
-            <i />
-            JOURNEY
-          </p>
+          <SectionName>JOURNEY</SectionName>
           <h2>Current roles, prior leadership, and education.</h2>
         </header>
 
