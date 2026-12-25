@@ -1,0 +1,138 @@
+html[data-version="chooser"] body {
+  color: #f4f7fb;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  background: #07090d;
+}
+
+.chooser {
+  min-height: 100vh;
+  padding: 28px 20px 48px;
+}
+
+.chooser-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.chooser h1 {
+  margin: 18px 0 10px;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.chooser-lede {
+  max-width: 640px;
+  color: #b7c3d4;
+  line-height: 1.7;
+}
+
+.chooser-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+@media (min-width: 860px) {
+  .chooser-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.chooser-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  padding: 24px;
+  border-radius: 28px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+
+.chooser-card.proof {
+  background:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px),
+    #070f1d;
+  background-size: 42px 42px, 42px 42px, auto;
+}
+
+.chooser-card.studio {
+  background: #0b0c0d;
+}
+
+.chooser-kicker {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8ea0b8;
+}
+
+.chooser-card h2 {
+  margin: 14px 0 8px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.chooser-card.studio h2 {
+  font-family: Anton, Impact, sans-serif;
+  letter-spacing: 0.02em;
+  color: #d6ff3c;
+  text-transform: uppercase;
+}
+
+.chooser-card p { color: #c5d0de; line-height: 1.65; }
+
+.chooser-preview {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.chooser-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.chooser-metrics span {
+  display: block;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  font-size: 13px;
+}
+
+.chooser-metrics strong {
+  display: block;
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.chooser-studio-name {
+  font-family: Anton, Impact, sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 0.9;
+  color: #d6ff3c;
+}
+
+.chooser-cta {
+  display: inline-flex;
+  margin-top: 18px;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.chooser-card.proof .chooser-cta {
+  background: #f8fbff;
+  color: #070f1d;
+}
+
+.chooser-card.studio .chooser-cta {
+  background: #d6ff3c;
+  color: #111;
+  border-radius: 0;
+}

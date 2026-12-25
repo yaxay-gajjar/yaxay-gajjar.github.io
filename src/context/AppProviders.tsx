@@ -42,7 +42,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
     document.documentElement.setAttribute('data-theme', theme)
     document.documentElement.style.colorScheme = theme
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0E1012' : '#F7F5F0')
+    if (meta && document.documentElement.getAttribute('data-version') === 'proof') {
+      meta.setAttribute('content', theme === 'dark' ? '#070f1d' : '#f4f7fb')
+    }
     try {
       localStorage.setItem('yg-theme', theme)
     } catch {

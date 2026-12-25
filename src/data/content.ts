@@ -550,13 +550,78 @@ export const practiceNote = {
   source: 'From Yaxay Gajjar’s published HR practice note on employee documentation.',
 }
 
-export const routes = ['/', '/systems', '/career', '/advisory', '/contact'] as const
+export const teams = [
+  'AtomSource Industries',
+  'PeopleAxis Advisory',
+  'Aerowalk International',
+  'Heaven Green Energy',
+  'Qbits Energy',
+  'Elysium.India',
+  'SARINE',
+  'Tech Mahindra',
+] as const
+
+export const proofPoints = [
+  { label: 'HR leadership', value: '14+ years', note: 'Manufacturing, retail, and technology' },
+  { label: 'Time-to-hire', value: '−30%', note: 'Process improvement and technology integration' },
+  { label: 'PF, ESIC, labour law', value: 'Zero misses', note: 'Audit record across the career' },
+] as const
+
+export const howIWork = [
+  {
+    title: 'Diagnose the operating gap',
+    text: 'Read the current HR foundation: records, payroll inputs, compliance, hiring, and role clarity before any new system is drawn.',
+    caseId: 'payroll',
+  },
+  {
+    title: 'Design the joining standard',
+    text: 'Write one intake, identity, and document standard that five AtomSource verticals can actually run.',
+    caseId: 'onboarding',
+  },
+  {
+    title: 'Put payroll on one record',
+    text: 'Reconcile attendance against the Master Employee Sheet, then close the monthly salary register through Odoo ERP.',
+    caseId: 'payroll',
+  },
+  {
+    title: 'Screen every inbound CV the same way',
+    text: 'WhatsApp applications enter structured criteria, routing, and a visible hiring pipeline instead of remaining in individual chats.',
+    caseId: 'screening',
+  },
+  {
+    title: 'Write rules a plant can follow',
+    text: 'Gujarat and Maharashtra handbooks, PF/ESIC controls, and KRAs that make accountability explicit at inspection.',
+    caseId: 'statutory',
+  },
+  {
+    title: 'Govern after go-live',
+    text: 'Hold the rhythm with MIS, audit-ready files, and PeopleAxis frameworks that manufacturing and MSME teams can operate.',
+    caseId: 'statutory',
+  },
+] as const
+
+export const routes = [
+  '/',
+  '/proof',
+  '/proof/work',
+  '/proof/about',
+  '/proof/resume',
+  '/proof/contact',
+  '/studio',
+] as const
 export type AppRoute = (typeof routes)[number]
 
-export const navItems: { href: AppRoute; label: string; short: string }[] = [
-  { href: '/', label: 'Overview', short: '01' },
-  { href: '/systems', label: 'HR & AI Systems', short: '02' },
-  { href: '/career', label: 'Career & Education', short: '03' },
-  { href: '/advisory', label: 'PeopleAxis Advisory', short: '04' },
-  { href: '/contact', label: 'Contact & Brief', short: '05' },
+export const proofNav: { href: string; label: string }[] = [
+  { href: '/proof/work', label: 'Work' },
+  { href: '/proof/about', label: 'About' },
+  { href: '/proof/resume', label: 'Resume' },
+  { href: '/proof/contact', label: 'Contact' },
+]
+
+export const studioNav: { href: string; label: string; section?: string }[] = [
+  { href: '/studio', label: 'Home', section: 'top' },
+  { href: '/studio/work', label: 'Work', section: 'work' },
+  { href: '/studio/about', label: 'About', section: 'about' },
+  { href: '/studio/process', label: 'How I work', section: 'process' },
+  { href: '/studio/contact', label: 'Contact', section: 'contact' },
 ]

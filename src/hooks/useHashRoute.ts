@@ -1,48 +1,59 @@
 import { useEffect, useState } from 'react'
-import { routes, type AppRoute } from '../data/content'
 
-const aliases: Record<string, AppRoute> = {
-  '': '/',
-  '/': '/',
-  overview: '/',
-  '/overview': '/',
-  systems: '/systems',
-  '/systems': '/systems',
-  experience: '/career',
-  career: '/career',
-  '/career': '/career',
-  '/experience': '/career',
-  advisory: '/advisory',
-  '/advisory': '/advisory',
-  contact: '/contact',
-  '/contact': '/contact',
+export type Version = 'chooser' | 'proof' | 'studio'
+
+export type AppLocation = {
+  version: Version
+  page: string
+  id?: string
 }
 
-export function parseHash(hash: string): AppRoute {
+const proofPages = new Set(['home', 'work', 'about', 'resume', 'contact'])
+const studioPages = new Set(['home', 'work', 'about', 'process', 'contact', 'case'])
+
+export function parseHash(hash: string): AppLocation {
   const raw = hash.replace(/^#/, '').trim()
-  const path = raw.startsWith('/') ? raw : raw ? `/${raw}` : '/'
-  if ((routes as readonly string[]).includes(path)) return path as AppRoute
-  return aliases[raw] ?? aliases[path] ?? '/'
+  const path = raw.replace(/^\//, '')
+  const parts = path.split('/').filter(Boolean)
+
+  if (parts[0] === 'proof') {
+    const page = parts[1] && proofPages.has(parts[1]) ? parts[1] : 'home'
+    return { version: 'proof', page, id: parts[2] }
+  }
+
+  if (parts[0] === 'studio') {
+    if (parts[1] === 'case' && parts[2]) {
+      return { version: 'studio', page: 'case', id: parts[2] }
+    }
+    const page = parts[1] && studioPages.has(parts[1]) ? parts[1] : 'home'
+    return { version: 'studio', page }
+  }
+
+  if (parts[0] === 'work' || parts[0] === 'systems') return { version: 'proof', page: 'work' }
+  if (parts[0] === 'about') return { version: 'proof', page: 'about' }
+  if (parts[0] === 'resume' || parts[0] === 'career') return { version: 'proof', page: 'resume' }
+  if (parts[0] === 'contact') return { version: 'proof', page: 'contact' }
+
+  return { version: 'chooser', page: 'home' }
 }
 
-export function toHash(route: AppRoute) {
-  return route === '/' ? '#/' : `#${route}`
+export function toHash(path: string) {
+  if (!path || path === '/') return '#/'
+  return path.startsWith('#') ? path : `#${path.startsWith('/') ? path : `/${path}`}`
 }
 
 export function useHashRoute() {
-  const [route, setRoute] = useState<AppRoute>(() =>
-    typeof window === 'undefined' ? '/' : parseHash(window.location.hash),
+  const [location, setLocation] = useState<AppLocation>(() =>
+    typeof window === 'undefined' ? { version: 'chooser', page: 'home' } : parseHash(window.location.hash),
   )
 
   useEffect(() => {
     const sync = () => {
       const next = parseHash(window.location.hash)
-      const canonical = toHash(next)
-      if (window.location.hash !== canonical && window.location.hash !== '') {
-        window.history.replaceState(null, '', canonical)
+      setLocation(next)
+      if (next.version !== 'studio' || next.page === 'case' || next.page === 'home') {
+        window.scrollTo({ top: 0, behavior: 'auto' })
       }
-      setRoute(next)
-      window.scrollTo({ top: 0, behavior: 'auto' })
     }
 
     if (!window.location.hash) {
@@ -55,5 +66,5 @@ export function useHashRoute() {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
 
-  return route
+  return location
 }

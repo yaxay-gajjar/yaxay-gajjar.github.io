@@ -1,51 +1,70 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Footer } from './components/Footer'
-import { Header } from './components/Header'
+import { useEffect } from 'react'
 import { PrintResume } from './components/PrintResume'
 import { AppProviders } from './context/AppProviders'
 import { useHashRoute } from './hooks/useHashRoute'
-import { AdvisoryPage } from './pages/AdvisoryPage'
-import { CareerPage } from './pages/CareerPage'
-import { ContactPage } from './pages/ContactPage'
-import { OverviewPage } from './pages/OverviewPage'
-import { SystemsPage } from './pages/SystemsPage'
+import { ChooserPage } from './pages/ChooserPage'
+import { ProofFooter, ProofHeader } from './proof/ProofChrome'
+import { ProofAbout, ProofContact, ProofHome, ProofResume, ProofWork } from './proof/ProofPages'
+import { StudioCase, StudioHome } from './studio/StudioApp'
 
-function PageSwitch() {
-  const route = useHashRoute()
-  const reduce = useReducedMotion()
-
-  const page =
-    route === '/systems' ? (
-      <SystemsPage />
-    ) : route === '/career' ? (
-      <CareerPage />
-    ) : route === '/advisory' ? (
-      <AdvisoryPage />
-    ) : route === '/contact' ? (
-      <ContactPage />
+function ProofApp({ page, id }: { page: string; id?: string }) {
+  const view =
+    page === 'work' ? (
+      <ProofWork key={id ?? 'work'} workId={id} />
+    ) : page === 'about' ? (
+      <ProofAbout />
+    ) : page === 'resume' ? (
+      <ProofResume />
+    ) : page === 'contact' ? (
+      <ProofContact />
     ) : (
-      <OverviewPage />
+      <ProofHome />
     )
+
+  return (
+    <>
+      <ProofHeader page={page} />
+      <main id="main">{view}</main>
+      <ProofFooter />
+    </>
+  )
+}
+
+function Shell() {
+  const location = useHashRoute()
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-version', location.version)
+    const titles = {
+      chooser: 'Yaxay Gajjar — Two portfolio versions',
+      proof: 'Yaxay Gajjar — Proof portfolio',
+      studio: 'Yaxay Gajjar — Studio portfolio',
+    }
+    document.title = titles[location.version]
+    const themeColor = document.querySelector('meta[name="theme-color"]')
+    if (themeColor) {
+      themeColor.setAttribute('content', location.version === 'studio' ? '#0b0c0d' : '#070f1d')
+    }
+  }, [location.version])
 
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header route={route} />
-      <AnimatePresence mode="wait">
-        <motion.main
-          id="main"
-          key={route}
-          initial={reduce ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -10 }}
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {page}
-        </motion.main>
-      </AnimatePresence>
-      <Footer />
+      {location.version === 'proof' ? (
+        <ProofApp page={location.page} id={location.id} />
+      ) : location.version === 'studio' ? (
+        location.page === 'case' && location.id ? (
+          <StudioCase caseId={location.id} />
+        ) : (
+          <StudioHome page={location.page} />
+        )
+      ) : (
+        <main id="main">
+          <ChooserPage />
+        </main>
+      )}
       <PrintResume />
     </>
   )
@@ -54,7 +73,7 @@ function PageSwitch() {
 export default function App() {
   return (
     <AppProviders>
-      <PageSwitch />
+      <Shell />
     </AppProviders>
   )
 }

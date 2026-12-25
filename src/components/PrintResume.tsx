@@ -5,7 +5,7 @@ export function PrintResume() {
     <article className="print-only print-sheet">
       <header>
         <p>Executive Profile</p>
-        <h1>{identity.legalName}</h1>
+        <h1 className="print-only">{identity.legalName}</h1>
         <p>
           Group CHRO, AtomSource Industries · Founder, PeopleAxis Advisory · {identity.location}
         </p>
