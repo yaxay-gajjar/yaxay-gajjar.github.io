@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   advisory,
-  boardroomMandates,
   cases,
   contacts,
   heroStats,
@@ -20,6 +19,7 @@ import {
 } from './data'
 import { QuickInquiry } from './inquiry'
 import { JourneySection } from './journey'
+import { MandateSection } from './mandate'
 import { PillarsSection } from './pillars'
 import { SectionName } from './section-name'
 import { WorkShowcase } from './visuals'
@@ -661,23 +661,7 @@ export default function App() {
 
         <PillarsSection />
 
-        <section className="section" id="mandate">
-          <div className="shell">
-            <header className="section-head" data-reveal>
-              <SectionName>BOARDROOM MANDATE</SectionName>
-              <h2>The work Yaxay leads with CEOs and promoters.</h2>
-            </header>
-            <div className="mandate-grid">
-              {boardroomMandates.map((item) => (
-                <article key={item.number} data-reveal data-light>
-                  <span>{item.number}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <MandateSection />
 
         <section className="section work-section" id="signature-work">
           <div className="shell">

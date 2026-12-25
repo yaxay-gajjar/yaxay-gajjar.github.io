@@ -184,28 +184,146 @@ export function mailtoHref(subject: string, body: string) {
   return `mailto:${contacts.advisoryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
+export const mandateFilters = [
+  { id: 'all', label: 'All 16' },
+  { id: 'growth', label: 'Growth & Expansion' },
+  { id: 'governance', label: 'Governance & Risk' },
+  { id: 'cost', label: 'Cost & Org Design' },
+  { id: 'leadership', label: 'Leadership & Continuity' },
+] as const
+
+export type MandateFilter = (typeof mandateFilters)[number]['id']
+
 export const boardroomMandates = [
   {
     number: '01',
     title: '0-to-1 Entity & Plant HR Launch',
-    text: 'Setting up greenfield HR operations, statutory registrations, hiring pipelines, and policies for new group companies and locations across Gujarat and Maharashtra, including Surat, Pune, and multi-site rollouts.',
+    category: 'growth',
+    image: '/mandates/mandate-01-launch.jpg',
+    imageAlt: 'Empty new manufacturing hall at dusk with amber site lights, representing a greenfield plant launch',
+    text: 'New group companies and locations in Surat, Pune, and other sites need HR standing up with the plant. That means statutory registrations, hiring pipelines, attendance, and the first written policies before the headcount arrives. A site that opens without those pieces spends its first year catching up.',
   },
   {
     number: '02',
     title: 'CXO & Technical Leadership Hiring',
-    text: 'Partnering with promoters and business heads to hire CTOs, functional leaders, and core R&D and engineering teams without slowing execution.',
+    category: 'growth',
+    image: '/mandates/mandate-02-cxo.jpg',
+    imageAlt: 'Empty executive interview room with two leather chairs and amber window light',
+    text: 'Promoters and business heads need CTOs, plant heads, R&D leads, and functional leaders without slowing the work already underway. Role clarity, a short interview path, and a named decision owner keep senior hiring from drifting. At Elysium.India, structured hiring workflows cut time-to-hire by 30%.',
   },
   {
     number: '03',
-    title: 'Manpower Budgeting & Payroll Governance',
-    text: 'Structuring multi-entity compensation bands, attendance-to-payroll controls, and headcount governance across the five AtomSource group verticals.',
+    title: 'Manpower Budgeting & Cost-to-Revenue Control',
+    category: 'cost',
+    image: '/mandates/mandate-03-budget.jpg',
+    imageAlt: 'Dark planning table with closed ledgers under a brass lamp',
+    text: 'Headcount is a cost decision before it is a hiring decision. Annual plans, sanctioned strength, and payroll cost are reviewed across the five AtomSource verticals so a new role has a budget and a reporting line. That control is what keeps informal hiring from breaking the monthly wage bill.',
   },
   {
     number: '04',
-    title: 'Statutory Risk Shield',
-    text: 'Zero non-compliance findings across PF, ESIC, and labour-law audits, with inspection-ready registers and governance that hold up every month.',
+    title: 'Statutory Risk Shield & Zero-Miss Audit Readiness',
+    category: 'governance',
+    image: '/mandates/mandate-04-risk.jpg',
+    imageAlt: 'Dark archive vault with steel cabinets and sealed boxes under an amber lamp',
+    text: 'PF, ESIC, and labour-law files protect directors and promoters only when they are closed every month. Registers, challans, and supporting papers stay inspection-ready because the monthly close is the control. Across the audits Yaxay has owned, the record is zero non-compliance findings.',
   },
-]
+  {
+    number: '05',
+    title: 'Multi-Entity Org Design & Reporting Architecture',
+    category: 'cost',
+    image: '/mandates/mandate-05-org.jpg',
+    imageAlt: 'Scale model of connected industrial buildings on a dark studio table',
+    text: 'ASI, ASM, ASB, ASAM, and ASCE need clear spans of control without mixing the legal entities. Reporting lines, employee codes, and manager accountability stay distinct by company, so a promoter can see the group without splitting the record. The design has to hold when a sixth vertical is added.',
+  },
+  {
+    number: '06',
+    title: 'Group Compensation & Incentive Philosophy',
+    category: 'cost',
+    image: '/mandates/mandate-06-comp.jpg',
+    imageAlt: 'Closed cream folders, a fountain pen, and a brass paperweight on a dark table',
+    text: 'CTC and offer letters should follow a band, not a negotiation that changes every week. Grade, components of pay, and the approved range are set so two similar roles do not leave with unrelated packages. Retention holds when the offer matches what the company can actually pay.',
+  },
+  {
+    number: '07',
+    title: 'HRMS & Digital Transformation Roadmap',
+    category: 'growth',
+    image: '/mandates/mandate-07-hrms.jpg',
+    imageAlt: 'Dark server room with amber rack lights and a closed laptop on a desk',
+    text: 'Growing groups break when each company runs its own spreadsheet. Keka, Odoo, and HR Portal setups are used where they keep identity, attendance, salary registers, and policy on one employee record. A portal that cannot survive month-end payroll is not finished.',
+  },
+  {
+    number: '08',
+    title: 'Promoter-to-Professional Management Transition',
+    category: 'leadership',
+    image: '/mandates/mandate-08-transition.jpg',
+    imageAlt: 'Founder desk with closed policy binders, an empty leather chair, and an amber lamp',
+    text: 'Founder-led groups often run on memory, informal approvals, and a few trusted people. The transition is to written policy, named owners, and records a professional manager can pick up. The aim is a company that still runs when the promoter is not in the room.',
+  },
+  {
+    number: '09',
+    title: 'Succession Planning & Critical Role Continuity',
+    category: 'leadership',
+    image: '/mandates/mandate-09-succession.jpg',
+    imageAlt: 'Empty succession room with three chairs of different heights under amber window light',
+    text: 'Plant, R&D, and commercial work should not stop because one person is away. Critical roles need a named deputy, a documented handover, and a hiring path that can start before the seat is empty. Continuity is an operating control, not a slide prepared after a resignation.',
+  },
+  {
+    number: '10',
+    title: 'Board & Executive HR MIS Reporting',
+    category: 'leadership',
+    image: '/mandates/mandate-10-mis.jpg',
+    imageAlt: 'Dark boardroom with abstract amber dashboard screens and empty chairs',
+    text: 'Promoters need a short monthly view: headcount, attrition, hiring movement, payroll cost, and open statutory items. The numbers have to come from the master register, not from a side sheet prepared the night before a review. A board pack is useful only when it matches the books.',
+  },
+  {
+    number: '11',
+    title: 'Industrial Relations & Plant Continuity Governance',
+    category: 'governance',
+    image: '/mandates/mandate-11-ir.jpg',
+    imageAlt: 'Night-shift plant control room overlooking a quiet manufacturing floor',
+    text: 'Shop-floor discipline, shift compliance, and contractor oversight keep a plant running without daily firefighting. Issues need a documented path from the floor to the manager who can close them. The aim is uninterrupted operations that can be explained, not managed by exception.',
+  },
+  {
+    number: '12',
+    title: 'Policy, Ethics & POSH Governance',
+    category: 'governance',
+    image: '/mandates/mandate-12-posh.jpg',
+    imageAlt: 'Closed ethics committee room with a round table, sealed handbook, and amber pendant light',
+    text: 'Handbooks, internal committees, and a fair disciplinary process have to be written down and actually used. POSH and conduct files need named owners and records that stand up if they are asked for later. People follow what is documented, not what was said once in a meeting.',
+  },
+  {
+    number: '13',
+    title: 'New-Vertical Workforce Integration',
+    category: 'growth',
+    image: '/mandates/mandate-13-integrate.jpg',
+    imageAlt: 'Two adjoining office wings connected by a glass corridor at dusk',
+    text: 'When a new group entity launches, employee codes, grades, leave, and payroll cannot stay on the old informal list. Each company keeps its legal identity while HR brings the new workforce onto the same operating rhythm. Integration is finished when attendance and salary close cleanly in the first month.',
+  },
+  {
+    number: '14',
+    title: 'Performance Accountability & KRA/KPI Alignment',
+    category: 'cost',
+    image: '/mandates/mandate-14-kra.jpg',
+    imageAlt: 'Dark performance room with abstract amber scorecard lines on glass and an empty desk',
+    text: 'Annual business targets have to land on department and manager scorecards before the cycle starts. KRA and KPI frames are built around the work the person actually owns, then reviewed on a calendar the business can keep. A score without a conversation does not change performance.',
+  },
+  {
+    number: '15',
+    title: 'Contractor & Principal-Employer Governance',
+    category: 'governance',
+    image: '/mandates/mandate-15-contractor.jpg',
+    imageAlt: 'Industrial contractor yard at dusk with stacked materials, a gatehouse, and amber floodlights',
+    text: 'Third-party workforce still sits inside the plant’s statutory risk. Registers, licences, attendance, and wage records for contractor manpower have to stand beside the company’s own files. The principal employer must be able to show who is on site and on what terms.',
+  },
+  {
+    number: '16',
+    title: 'Retention, Exit Controls & Knowledge Protection',
+    category: 'leadership',
+    image: '/mandates/mandate-16-retention.jpg',
+    imageAlt: 'Dark handover archive with closed boxes, a returned access-card tray, and an amber lamp',
+    text: 'An exit is not closed when the person leaves the gate. Full and final settlement, notice discipline, and a documented handover keep knowledge and access from walking out with the employee. Clean F&F files belong to the same monthly discipline as PF and ESIC.',
+  },
+] as const
 
 export const perspectives = [
   {
